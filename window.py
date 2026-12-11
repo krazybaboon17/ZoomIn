@@ -2,26 +2,28 @@ import tkinter as tk
 window = None
 xRayWindow = None
 wikiWindow = None
+
+window = tk.Tk()
+window.withdraw()
 def defaultWindow():
+    
     window = tk.Tk()
     window.geometry("+0+0")
     label = tk.Label(window, text = "ZoomIn Running", fg = "white", bg = "black", padx = 10, pady = 10)
     label.pack()
     window.mainloop()
 def popup(info = "info", summary = "summary", definition = "definition", synonyms = "synonyms", pronounciation = "pronounciation"):
-    if window != None:
-        window.destroy()
-    if xRayWindow != None:
-        xRayWindow.destroy()
-    if wikiWindow != None:
-        wikiWindow.destroy()
+    window.after(0, lambda: doPopup(info, summary, definition, synonyms, pronounciation))
+def doPopup(info = "info", summary = "summary", definition = "definition", synonyms = "synonyms", pronounciation = "pronounciation"):
+    for child in window.winfo_children():
+        child.destroy()
     meaning(info, summary, definition, synonyms, pronounciation)
 def xRay(info, summary, definition, synonyms, pronounciation):
-    if window != None:
-        window.destroy()
+    for child in window.winfo_children():
+        child.destroy()
     if wikiWindow != None:
         wikiWindow.destroy()
-    xRayWindow = tk.Tk()
+    xRayWindow = tk.Toplevel(window)
     xRayWindow.geometry("400x300+0+0")
     xRayWindow.configure(bg="black")
     title = tk.Label(xRayWindow, text = "X-Ray", font = ("Lucida Grande", 16), fg = "white", bg = "black").pack()
@@ -32,11 +34,11 @@ def xRay(info, summary, definition, synonyms, pronounciation):
     
     xRayWindow.mainloop()
 def wiki(info, summary, definition, synonyms, pronounciation):
-    if window != None:
-        window.destroy()
+    for child in window.winfo_children():
+        child.destroy()
     if xRayWindow != None:
         xRayWindow.destroy()
-    wikiWindow = tk.Tk()
+    wikiWindow = tk.Toplevel(window)
     wikiWindow.geometry("400x300+0+0")
     wikiWindow.configure(bg = "black")
     title = tk.Label(wikiWindow, text = "Wikipedia", font = ("Lucida Grande", 16), fg = "white", bg = "black").pack()
@@ -49,13 +51,13 @@ def wiki(info, summary, definition, synonyms, pronounciation):
     
     wikiWindow.mainloop()
 def meaning(info, summary, definition, synonyms, pronounciation):
-    if window != None:
-        window.destroy()
+    for child in window.winfo_children():
+        child.destroy()
     if xRayWindow != None:
         xRayWindow.destroy()
     if wikiWindow != None:
         wikiWindow.destroy()
-    definitionWindow = tk.Tk()
+    definitionWindow = tk.Toplevel(window)     
     definitionWindow.geometry("400x300+0+0")
     definitionWindow.configure(bg = "black")
     title = tk.Label(definitionWindow, text = "Definition", font = ("Lucida Grande", 16), fg = "white", bg = "black").pack()
