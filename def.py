@@ -1,7 +1,9 @@
+import gzip
 global params
+
 def getMeaning(word):
     word = word.upper()
-    f = open("dictionary.txt", "r")
+    f = gzip.open("dictionary.txt.gz", "rt")
     anchor = None
     lookForDef = False
     for index, line in enumerate(f):
@@ -27,7 +29,7 @@ def getMeaning(word):
                 return definition, anchor
 def getPronounciation(anchor):
     
-    f = open("dictionary.txt", "r")
+    f = gzip.open("dictionary.txt.gz", "rt")
     for index, line in enumerate(f):
         if index == anchor + 1:
             line = line.strip()
