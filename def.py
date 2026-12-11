@@ -1,6 +1,6 @@
 import gzip
+import random
 global params
-
 def getMeaning(word):
     word = word.upper()
     f = gzip.open("dictionary.txt.gz", "rt")
@@ -24,6 +24,8 @@ def getMeaning(word):
                     line = line[len("Defn: "):]
                 elif line.startswith("1. ") and line[3] != "(":
                     line = line[3:]
+                if ". " in line:
+                    line = line.split(". ")[0] + "."
                 f.close()
                 definition = line
                 return definition, anchor
@@ -60,16 +62,39 @@ def getPronounciation(anchor):
             pron = line
             f.close()
             return pron
+def getSynonyms(word):
+    word = word.lower()
+    if len(word) > 4 and "ing" == word[-3:]:
+        word = word[:-3]
+    elif len(word) > 4 and "ed" == word[-2:]:
+        word = word[:-2]
+    f = gzip.open("thesaurus.txt.gz", "rt")
+    for line in f:
+        line = line.strip().split(",")
+        if line[0] == word:
+            synonyms = []
+            for s in line[1:]:
+                if s.islower() and " " not in s:
+                    synonyms.append(s)
+            f.close()
+            random.shuffle(synonyms)
+            #synonyms.sort(key = len)
+            synonyms = synonyms[:5]
+            synonyms = ", ".join(synonyms)
+            return synonyms
 def formatParams(word):
     params = []
     definition, anchor = getMeaning(word)
     if definition[-1] == " ":
         definition = definition[:-1]
     pronunciation = getPronounciation(anchor)
+    synonyms = getSynonyms(word)
+    
     params.append(definition)
     params.append(pronunciation)
+    params.append(synonyms)
     return params
-print(formatParams("indian"))
+print(formatParams("House"))
 
     
             
