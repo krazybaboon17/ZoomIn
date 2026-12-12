@@ -9,11 +9,12 @@ window.overrideredirect(True)
 window.withdraw()
 def defaultWindow():
     defaultWindow = tk.Toplevel(window)
+    defaultWindow.config(bg = "black")
     defaultWindow.overrideredirect(False)
     defaultWindow.overrideredirect(True)
     defaultWindow.geometry("+0+0")
     label = tk.Label(defaultWindow, text = "ZoomIn Running", fg = "white", bg = "black", padx = 10, pady = 10)
-    label.pack()
+    label.pack(pady = 5)
 def popup(info = "info", summary = "summary", definition = "definition", synonyms = "synonyms", pronounciation = "pronounciation"):
     
     window.after(0, lambda: doPopup(info, summary, definition, synonyms, pronounciation))
@@ -82,12 +83,12 @@ def meaning(info, summary, definition, synonyms, pronounciation):
     underline = tk.Frame(definitionWindow, height = 2, width = 300, bg = "white").pack()
     def showDef():
         i = ind[0]
-        header = "Definition " + str(i + 1) + "/" + str(len(definition)) + "): " + definition[i]
+        header = "Definition " + str(i + 1) + "/" + str(len(definition)) + ": " + definition[i]
         if len(definition) > 1:
             thing = "\n\nPress buttons to switch definitions"
         else:
             thing = ""
-        text = header + "Synonyms: " + str(synonyms) + "\n\nPronounciation: " + str(pronounciation) + thing
+        text = header + "\n\nSynonyms: " + str(synonyms) + "\n\nPronounciation: " + str(pronounciation) + thing
         content.config(state = "normal")
         content.delete("1.0", "end")
         content.insert("1.0", text)
