@@ -1,2 +1,4 @@
 dictionary.txt
 __pycache__
+.env
+.env.*
