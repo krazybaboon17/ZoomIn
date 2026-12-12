@@ -1,34 +1,52 @@
 import gzip
 import random
 global params
+
+def isNumberedDef(str):
+    if ". " not in str:
+        return False
+    start, rest = str.split(". ", 1)
+    return start.isdigit() and (not rest or rest[0] != "(")
 def getMeaning(word):
     word = word.upper()
     f = gzip.open("dictionary.txt.gz", "rt")
-    anchor = None
+    anchor = 0
+    definition = []
     lookForDef = False
-    for index, line in enumerate(f):
-        if line.strip() == word:
+    line = f.readline()
+    index = 0
+    while line != "":
+        if line.strip() == word and not lookForDef:
             anchor = index
             print(anchor)
             lookForDef = True
-        if lookForDef:
-            if line.startswith("Defn: ") or (line.startswith("1. ") and line[3] != "("):
+        elif lookForDef:
+            if line.strip().isupper() and line.strip().isalpha():
+                break
+            
+            if line.startswith("Defn: ") or isNumberedDef(line):
                 x = f.readline()
-                while (x != "\n" and x != "" and not x.startswith("2. ")):
+                while (x != "\n" and x != "" and not isNumberedDef(x)):
                     line += x
                     x = f.readline()
+                    index += 1
                 line = line.replace("\n", " ")
-                lookForDef = False
                 print(index)
                 if line.startswith("Defn: "):
                     line = line[len("Defn: "):]
-                elif line.startswith("1. ") and line[3] != "(":
-                    line = line[3:]
-                if ". " in line:
+                elif isNumberedDef(line):
+                    line = line.split(". ", 1)[1]
+                if ". " in line: 
                     line = line.split(". ")[0] + "."
-                f.close()
-                definition = line
-                return definition, anchor
+                definition.append(line.strip())
+                line = x
+                continue
+        line = f.readline()
+        index += 1
+    f.close()
+    return definition, anchor
+                
+
 def getPronounciation(anchor):
     
     f = gzip.open("dictionary.txt.gz", "rt")
@@ -85,8 +103,7 @@ def getSynonyms(word):
 def formatParams(word):
     params = []
     definition, anchor = getMeaning(word)
-    if definition[-1] == " ":
-        definition = definition[:-1]
+    definition = [d.strip() for d in definition]
     pronunciation = getPronounciation(anchor)
     synonyms = getSynonyms(word)
     

@@ -4,15 +4,18 @@ xRayWindow = None
 wikiWindow = None
 
 window = tk.Tk()
+window.overrideredirect(False)
+window.overrideredirect(True)
 window.withdraw()
 def defaultWindow():
-    
-    window = tk.Tk()
-    window.geometry("+0+0")
-    label = tk.Label(window, text = "ZoomIn Running", fg = "white", bg = "black", padx = 10, pady = 10)
+    defaultWindow = tk.Toplevel(window)
+    defaultWindow.overrideredirect(False)
+    defaultWindow.overrideredirect(True)
+    defaultWindow.geometry("+0+0")
+    label = tk.Label(defaultWindow, text = "ZoomIn Running", fg = "white", bg = "black", padx = 10, pady = 10)
     label.pack()
-    window.mainloop()
 def popup(info = "info", summary = "summary", definition = "definition", synonyms = "synonyms", pronounciation = "pronounciation"):
+    
     window.after(0, lambda: doPopup(info, summary, definition, synonyms, pronounciation))
 def doPopup(info = "info", summary = "summary", definition = "definition", synonyms = "synonyms", pronounciation = "pronounciation"):
     for child in window.winfo_children():
@@ -24,6 +27,8 @@ def xRay(info, summary, definition, synonyms, pronounciation):
     if wikiWindow != None:
         wikiWindow.destroy()
     xRayWindow = tk.Toplevel(window)
+    xRayWindow.overrideredirect(False)
+    xRayWindow.overrideredirect(True)
     xRayWindow.geometry("400x300+0+0")
     xRayWindow.configure(bg="black")
     title = tk.Label(xRayWindow, text = "X-Ray", font = ("Lucida Grande", 16), fg = "white", bg = "black").pack()
@@ -39,12 +44,14 @@ def wiki(info, summary, definition, synonyms, pronounciation):
     if xRayWindow != None:
         xRayWindow.destroy()
     wikiWindow = tk.Toplevel(window)
+    wikiWindow.overrideredirect(False)
+    wikiWindow.overrideredirect(True)
     wikiWindow.geometry("400x300+0+0")
     wikiWindow.configure(bg = "black")
     title = tk.Label(wikiWindow, text = "Wikipedia", font = ("Lucida Grande", 16), fg = "white", bg = "black").pack()
     underline = tk.Frame(wikiWindow, height = 2, width = 300, bg = "white").pack()
     content = tk.Label(wikiWindow, text = "\nWikipedia Summary:" + summary, font = ("Lucida Grande", 10), fg = "white", bg = "black", wraplength = 350).pack()
-    close = tk.Button(xRayWindow, text = "Close", command = lambda: switch(wikiWindow, "defaultWindow", "useless", "useless", "useless", "useless", "useless")).pack(side = "bottom", pady = 10)
+    close = tk.Button(wikiWindow, text = "Close", command = lambda: switch(wikiWindow, "defaultWindow", "useless", "useless", "useless", "useless", "useless")).pack(side = "bottom", pady = 10)
     switchToXRay = tk.Button(wikiWindow, text = "-->", command = lambda: switch(wikiWindow, "xRay", info, summary, definition, synonyms, pronounciation), bg = "black").pack(side = "right", anchor = "e", padx = 10)
     
     switchToDefinition = tk.Button(wikiWindow, text = "<--", command = lambda: switch(wikiWindow, "meaning", info, summary, definition, synonyms, pronounciation), bg = "black").pack(side = "left", anchor = "w", padx = 10)
@@ -57,16 +64,59 @@ def meaning(info, summary, definition, synonyms, pronounciation):
         xRayWindow.destroy()
     if wikiWindow != None:
         wikiWindow.destroy()
-    definitionWindow = tk.Toplevel(window)     
+    if isinstance(definition, str):
+        definition = [definition]
+    ind = [0]
+    allDefs = ""
+    for i in range(len(definition)):
+        allDefs += str(i + 1) + ". " + definition[i]
+        if i < len(definition) - 1:
+            allDefs += "\n\n"
+    fullText = allDefs + "\n\nSynonyms: " + str(synonyms) + "\n\nPronounciation: " + str(pronounciation)
+    definitionWindow = tk.Toplevel(window)    
+    definitionWindow.overrideredirect(False)
+    definitionWindow.overrideredirect(True)
     definitionWindow.geometry("400x300+0+0")
     definitionWindow.configure(bg = "black")
     title = tk.Label(definitionWindow, text = "Definition", font = ("Lucida Grande", 16), fg = "white", bg = "black").pack()
     underline = tk.Frame(definitionWindow, height = 2, width = 300, bg = "white").pack()
-    content = tk.Label(definitionWindow, text = "\nDefinition: " + definition + "\n\nSynonyms: " + synonyms + "\n\nPronounciation: " + pronounciation, font = ("Lucida Grande", 10), fg = "white", bg = "black", wraplength = 350).pack()
-    close = tk.Button(xRayWindow, text = "Close", command = lambda: switch(definitionWindow, "defaultWindow", "useless", "useless", "useless", "useless", "useless")).pack(side = "bottom", pady = 10)
-    switchToWiki = tk.Button(definitionWindow, text = "-->", command = lambda: switch(definitionWindow, "wiki", info, summary, definition, synonyms, pronounciation)).pack(side = "right", anchor = "e", padx = 10)
+    def showDef():
+        i = ind[0]
+        header = "Definition " + str(i + 1) + "/" + str(len(definition)) + "): " + definition[i]
+        if len(definition) > 1:
+            thing = "\n\nPress buttons to switch definitions"
+        else:
+            thing = ""
+        text = header + "Synonyms: " + str(synonyms) + "\n\nPronounciation: " + str(pronounciation) + thing
+        content.config(state = "normal")
+        content.delete("1.0", "end")
+        content.insert("1.0", text)
+        content.config(state = "disabled")
+    def verp(event = None): # opposite of prev lol
+        if ind[0] < len(definition) - 1:
+            ind[0] += 1
+            showDef()
+    def prev(event = None):
+        if ind[0] > 0:
+            ind[0] -= 1
+            showDef()
+    nav = tk.Frame(definitionWindow, bg = "black")
+    nav.pack(side = "bottom", fill = "x", pady = 8, padx = 10)
+    prevDef = tk.Button(nav, text= "< Def", command = prev).pack(side = "left", padx = 4)
+    verpDef = tk.Button(nav, text= "Def >", command = verp).pack(side = "right", padx = 4)
+    switchToWiki = tk.Button(nav, text = "-->", command = lambda: switch(definitionWindow, "wiki", info, summary, definition, synonyms, pronounciation)).pack(side = "right", anchor = "e", padx = 10)
+    close = tk.Button(nav, text = "Close", command = lambda: switch(definitionWindow, "defaultWindow", "useless", "useless", "useless", "useless", "useless")).pack(side = "bottom", pady = 10)
     
-    definitionWindow.mainloop()
+    textFrame = tk.Frame(definitionWindow, bg = "black")
+    textFrame.pack(padx = 12, pady = 8, fill = "both", expand = True)
+    scrollbar = tk.Scrollbar(textFrame)
+    scrollbar.pack(side = "right", fill = "y")
+    
+    content = tk.Text(textFrame, font = ("Lucida Grande", 10), fg = "white", bg = "black", wrap = "word")
+    content.pack(padx = 15, pady = 10, fill = "both", expand = True)
+    scrollbar.config(command = content.yview)
+    
+    showDef()
 def switch(currentWindow, targetWindow, info, summary, definition, synonyms, pronounciation):
     currentWindow.destroy()
     if targetWindow == "xRay":

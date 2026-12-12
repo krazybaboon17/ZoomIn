@@ -23,4 +23,5 @@ hotkey = keyboard.GlobalHotKeys({
     '<cmd>+<shift>+k': onHotKey,
 })
 hotkey.start()
+window.defaultWindow()
 window.window.mainloop() 
