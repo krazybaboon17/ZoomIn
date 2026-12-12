@@ -1,5 +1,5 @@
 import wikipedia
-wikipedia.set_user_agent("ZoomIn")
+wikipedia.set_user_agent("ZoomIn/1.0 (https://github.com/krazybaboon17/ZoomIn/tree/main)")
 def getWikipediaSummary(word):
     try:
         summary = wikipedia.summary(word, sentences = 2, auto_suggest = False)

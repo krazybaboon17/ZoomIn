@@ -51,13 +51,21 @@ def wiki(info, summary, definition, synonyms, pronounciation):
     wikiWindow.configure(bg = "black")
     title = tk.Label(wikiWindow, text = "Wikipedia", font = ("Lucida Grande", 16), fg = "white", bg = "black").pack()
     underline = tk.Frame(wikiWindow, height = 2, width = 300, bg = "white").pack()
-    content = tk.Label(wikiWindow, text = "\nWikipedia Summary:" + summary, font = ("Lucida Grande", 10), fg = "white", bg = "black", wraplength = 350).pack()
     close = tk.Button(wikiWindow, text = "Close", command = lambda: switch(wikiWindow, "defaultWindow", "useless", "useless", "useless", "useless", "useless")).pack(side = "bottom", pady = 10)
     switchToXRay = tk.Button(wikiWindow, text = "-->", command = lambda: switch(wikiWindow, "xRay", info, summary, definition, synonyms, pronounciation), bg = "black").pack(side = "right", anchor = "e", padx = 10)
     
     switchToDefinition = tk.Button(wikiWindow, text = "<--", command = lambda: switch(wikiWindow, "meaning", info, summary, definition, synonyms, pronounciation), bg = "black").pack(side = "left", anchor = "w", padx = 10)
+    txt = tk.Frame(wikiWindow, bg = "black")
+    txt.pack(side = "bottom", fill = "both", pady = 8, padx = 10, expand = True)
+    content = tk.Text(txt, fg = "white", bg = "black", wrap = "word", font = ("Lucida Grande", 10))
+    scrollbar = tk.Scrollbar(txt)
+    scrollbar.pack(side = "right", fill = "y")
+    content.pack(fill = "both", expand = True)
+    #text = "\nWikipedia Summary:" + summary, font = ("Lucida Grande", 10)
+    content.insert("1.0", "\nWikipedia Summary:" + summary)
     
-    wikiWindow.mainloop()
+    content.config(yscrollcommand = scrollbar.set)
+    
 def meaning(info, summary, definition, synonyms, pronounciation):
     for child in window.winfo_children():
         child.destroy()
@@ -105,7 +113,7 @@ def meaning(info, summary, definition, synonyms, pronounciation):
     nav.pack(side = "bottom", fill = "x", pady = 8, padx = 10)
     prevDef = tk.Button(nav, text= "< Def", command = prev).pack(side = "left", padx = 4)
     verpDef = tk.Button(nav, text= "Def >", command = verp).pack(side = "right", padx = 4)
-    switchToWiki = tk.Button(nav, text = "-->", command = lambda: switch(definitionWindow, "wiki", info, summary, definition, synonyms, pronounciation)).pack(side = "right", anchor = "e", padx = 10)
+    switchToWiki = tk.Button(definitionWindow, text = "-->", command = lambda: switch(definitionWindow, "wiki", info, summary, definition, synonyms, pronounciation)).pack(side = "right", anchor = "e", padx = 10)
     close = tk.Button(nav, text = "Close", command = lambda: switch(definitionWindow, "defaultWindow", "useless", "useless", "useless", "useless", "useless")).pack(side = "bottom", pady = 10)
     
     textFrame = tk.Frame(definitionWindow, bg = "black")

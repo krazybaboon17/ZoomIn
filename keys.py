@@ -14,6 +14,7 @@ def onHotKey():
         key.release('c')
     time.sleep(0.1)
     word = pyperclip.paste()
+    word = word.strip()
     pyperclip.copy(initialWord)
     print(word)
     sendToWindow.sendToWindow(word)
