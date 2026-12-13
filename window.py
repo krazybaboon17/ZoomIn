@@ -118,12 +118,14 @@ def meaning(info, summary, definition, synonyms, pronounciation):
         content.insert("1.0", text)
         content.config(state = "disabled")
     def verp(event = None): # opposite of prev lol
+        nonlocal definition
         if ind[0] < len(definition) - 1:
             ind[0] += 1
             if not definition:
                 definition = ["Definition Not Found"]
             showDef()
     def prev(event = None):
+        nonlocal definition
         if ind[0] > 0:
             ind[0] -= 1
             if not definition:

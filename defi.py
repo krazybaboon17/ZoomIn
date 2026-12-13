@@ -1,6 +1,10 @@
 import gzip
 import random
+from pathlib import Path
 
+baseD = Path(__file__).resolve().parent
+dictionaryPath = baseD / "dictionary.txt.gz"
+thesaurusPath = baseD / "thesaurus.txt.gz"
 def isNumberedDef(str):
     if ". " not in str:
         return False
@@ -8,7 +12,7 @@ def isNumberedDef(str):
     return start.isdigit() and (not rest or rest[0] != "(")
 def getMeaning(word):
     word = word.upper()
-    f = gzip.open("dictionary.txt.gz", "rt")
+    f = gzip.open(dictionaryPath, "rt")
     anchor = None
     definition = []
     lookForDef = False
@@ -43,12 +47,76 @@ def getMeaning(word):
         line = f.readline()
         index += 1
     f.close()
+    if definition == []:
+        if word.endswith("ning"):
+            word = word[:-4]
+            return getMeaning(word)
+        if word.endswith("ing"):
+            word = word[:-3]
+            return getMeaning(word)
+        if word.endswith("ing"):
+            word = word[:-3]
+            return getMeaning(word)
+        if word.endswith("ed"):
+            word = word[:-2]
+            return getMeaning(word)
+        if word.endswith("ly"):
+            word = word[:-2]
+            return getMeaning(word)
+        if word.endswith("s"):
+            word = word[:-1]
+            return getMeaning(word)
+        if word.endswith("ness"):
+            word = word[:-4]
+            return getMeaning(word)
+        if  word.endswith("ment"):
+            word = word[:-4]
+            return getMeaning(word)
+        if word.endswith("ion"):
+            word = word[:-3]
+            return getMeaning(word)
+        if word.endswith("er"):
+            word = word[:-2]
+            return getMeaning(word)
+        if word.endswith("est"):
+            word = word[:-3]
+            return getMeaning(word)
+        if word.endswith("ful"):
+            word = word[:-3]
+            return getMeaning(word)
+        if word.endswith("able"):
+            word = word[:-4]
+            return getMeaning(word)
+        if word.endswith("ible"):
+            word = word[:-4]
+            return getMeaning(word)
+        if word.endswith("ity"):
+            word = word[:-3]
+            return getMeaning(word)
+        if word.endswith("ous"):
+            word = word[:-3]
+            return getMeaning(word)
+        if word.endswith("ic"):
+            word = word[:-2]
+            return getMeaning(word)
+        if word.endswith("ive"):
+            word = word[:-3]
+            return getMeaning(word)
+        if word.endswith("al"):
+            word = word[:-2]
+            return getMeaning(word)
+        if word.endswith("ish"):
+            word = word[:-3]
+            return getMeaning(word)
+        if word.endswith("ies"):
+            word = word[:-3] + "y"
+            return getMeaning(word)
     return definition, anchor
                 
 
 def getPronounciation(anchor):
     
-    f = gzip.open("dictionary.txt.gz", "rt")
+    f = gzip.open(dictionaryPath, "rt")
     if anchor is None:
         f.close()
         return "Pronunciation Not Found"
@@ -83,12 +151,8 @@ def getPronounciation(anchor):
             f.close()
             return pron
 def getSynonyms(word):
-    word = word.lower()
-    if len(word) > 4 and "ing" == word[-3:]:
-        word = word[:-3]
-    elif len(word) > 4 and "ed" == word[-2:]:
-        word = word[:-2]
-    f = gzip.open("thesaurus.txt.gz", "rt")
+    word = word.strip(".,!?;:\"'()[]“”‘’").lower()
+    f = gzip.open(thesaurusPath, "rt")
     for line in f:
         line = line.strip().split(",")
         if line[0] == word:
@@ -102,7 +166,74 @@ def getSynonyms(word):
             synonyms = synonyms[:5]
             synonyms = ", ".join(synonyms)
             return synonyms
+    f.close()
+    if word.endswith("ning"):
+        word = word[:-4]
+        return getSynonyms(word)
+    if word.endswith("ing"):
+        word = word[:-3]
+        return getSynonyms(word)
+    if word.endswith("ing"):
+        word = word[:-3]
+        return getSynonyms(word)
+    if word.endswith("ed"):
+        word = word[:-2]
+        return getSynonyms(word)
+    if word.endswith("ly"):
+        word = word[:-2]
+        return getSynonyms(word)
+    if word.endswith("s"):
+        word = word[:-1]
+        return getSynonyms(word)
+    if word.endswith("ness"):
+        word = word[:-4]
+        return getSynonyms(word)
+    if  word.endswith("ment"):
+        word = word[:-4]
+        return getSynonyms(word)
+    if word.endswith("ion"):
+        word = word[:-3]
+        return getSynonyms(word)
+    if word.endswith("er"):
+        word = word[:-2]
+        return getSynonyms(word)
+    if word.endswith("est"):
+        word = word[:-3]
+        return getSynonyms(word)
+    if word.endswith("ful"):
+        word = word[:-3]
+        return getSynonyms(word)
+    if word.endswith("able"):
+        word = word[:-4]
+        return getSynonyms(word)
+    if word.endswith("ible"):
+        word = word[:-4]
+        return getSynonyms(word)
+    if word.endswith("ity"):
+        word = word[:-3]
+        return getSynonyms(word)
+    if word.endswith("ous"):
+        word = word[:-3]
+        return getSynonyms(word)
+    if word.endswith("ic"):
+        word = word[:-2]
+        return getSynonyms(word)
+    if word.endswith("ive"):
+        word = word[:-3]
+        return getSynonyms(word)
+    if word.endswith("al"):
+        word = word[:-2]
+        return getSynonyms(word)
+    if word.endswith("ish"):
+        word = word[:-3]
+        return getSynonyms(word)
+    if word.endswith("ies"):
+        word = word[:-3] + "y"
+        return getSynonyms(word)
+    return "No synonyms found"
 def formatParams(word):
+    
+    
     params = []
     definition, anchor = getMeaning(word)
     definition = [d.strip() for d in definition]
