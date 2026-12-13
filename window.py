@@ -32,13 +32,29 @@ def xRay(info, summary, definition, synonyms, pronounciation):
     xRayWindow.overrideredirect(True)
     xRayWindow.geometry("400x300+0+0")
     xRayWindow.configure(bg="black")
+
+
+
     title = tk.Label(xRayWindow, text = "X-Ray", font = ("Lucida Grande", 16), fg = "white", bg = "black").pack()
     underline = tk.Frame(xRayWindow, height = 2, width = 300, bg = "white").pack()
-    content = tk.Label(xRayWindow, text = "\n" + info, font = ("Lucida Grande", 10), fg = "white", bg = "black", wraplength = 350).pack()
+    #content = tk.Label(xRayWindow, text = "\n" + info, font = ("Lucida Grande", 10), fg = "white", bg = "black", wraplength = 350).pack()
     close = tk.Button(xRayWindow, text = "Close", command = lambda: switch(xRayWindow, "defaultWindow", "useless", "useless", "useless", "useless", "useless")).pack(side = "bottom", pady = 10)
     switchToWiki = tk.Button(xRayWindow, text = "<--", command = lambda: switch(xRayWindow, "wiki", info, summary, definition, synonyms, pronounciation)).pack(side = "left", anchor = "w", padx = 10)
     
-    xRayWindow.mainloop()
+
+    textFrame = tk.Frame(xRayWindow, bg = "black")
+    textFrame.pack(padx = 12, pady = 8, fill = "both", expand = True)
+    scrollbar = tk.Scrollbar(textFrame)
+    scrollbar.pack(side = "right", fill = "y")
+    
+    content = tk.Text(textFrame, font = ("Lucida Grande", 10), fg = "white", bg = "black", wrap = "word")
+    content.pack(padx = 15, pady = 10, fill = "both", expand = True)
+    scrollbar.config(command = content.yview)
+
+    content.config(state = "normal")
+    content.delete("1.0", "end")
+    content.insert("1.0", info)
+    content.config(state = "disabled")
 def wiki(info, summary, definition, synonyms, pronounciation):
     for child in window.winfo_children():
         child.destroy()
