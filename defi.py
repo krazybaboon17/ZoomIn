@@ -1,6 +1,5 @@
 import gzip
 import random
-global params
 
 def isNumberedDef(str):
     if ". " not in str:
@@ -18,7 +17,7 @@ def getMeaning(word):
     while line != "":
         if line.strip() == word and not lookForDef:
             anchor = index
-            print(anchor)
+            
             lookForDef = True
         elif lookForDef:
             if line.strip().isupper() and line.strip().isalpha():
@@ -31,7 +30,7 @@ def getMeaning(word):
                     x = f.readline()
                     index += 1
                 line = line.replace("\n", " ")
-                print(index)
+            
                 if line.startswith("Defn: "):
                     line = line[len("Defn: "):]
                 elif isNumberedDef(line):
@@ -58,7 +57,7 @@ def getPronounciation(anchor):
                     line = line.lower()
                     line = line[:i]
                     line = line.strip()
-                    print(line)
+                    
                     break
             line = line.replace("*", "* ")
             line = line.replace('"', '" ')
@@ -76,7 +75,7 @@ def getPronounciation(anchor):
                 else:
                     result.append(s)
             line = "-".join(result)
-            print(line)
+            
             pron = line
             f.close()
             return pron
@@ -111,7 +110,7 @@ def formatParams(word):
     params.append(pronunciation)
     params.append(synonyms)
     return params
-print(formatParams("House"))
+
 
     
             

@@ -10,7 +10,7 @@ def getRelevantPages(word, file):
     
     if not file:
         return ""
-    if file.startswith("urlContent"):
+    if isinstance(file, str) and file.startswith("urlContent"):
         return [file[len("urlContent"):]]
     reader = PdfReader(file)
     x = []
@@ -27,15 +27,20 @@ def getUrl():
             tell application "Google Chrome" to return URL of active tab of front window
         else if frontApp is "Safari" then
             tell application "Safari" to return URL of front document
-        else if frontApp is "Brave Browser" then
-            tell application "Brave Browser" to return URL of the active tab of the front window
-        else if frontApp is "Arc" then
-            tell application "Arc" to return URL of active tab of front window
         end if
-        return""
+        return "APP: " & frontApp
         """
+
     result = subprocess.run(["osascript", "-e", script], capture_output = True, text = True)
     url = result.stdout.strip()
+    if result.stderr:
+        print("Error getting URL:", result.stderr)
+    print(url)
+    
+    if "pdf" in url.lower():
+        print("entered")
+        import io
+        return io.BytesIO(requests.get(url).content)
     if url.startswith("http"):
         print(url)
         fetched = trafilatura.fetch_url(url)

@@ -97,7 +97,7 @@ def meaning(info, summary, definition, synonyms, pronounciation):
         allDefs += str(i + 1) + ". " + definition[i]
         if i < len(definition) - 1:
             allDefs += "\n\n"
-    fullText = allDefs + "\n\nSynonyms: " + str(synonyms) + "\n\nPronounciation: " + str(pronounciation)
+    fullText = allDefs + "\n\nSynonyms: " + str(synonyms) + "\n\nPronunciation: " + str(pronounciation)
     definitionWindow = tk.Toplevel(window)    
     definitionWindow.overrideredirect(False)
     definitionWindow.overrideredirect(True)

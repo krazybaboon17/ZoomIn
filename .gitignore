@@ -2,3 +2,4 @@ dictionary.txt
 __pycache__
 .env
 .env.*
+.DS_Store

@@ -1,6 +1,5 @@
 from pynput import keyboard
 from pynput.keyboard import Controller
-import keyboard as ke
 import pyperclip
 import time
 import sendToWindow
