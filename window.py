@@ -120,10 +120,14 @@ def meaning(info, summary, definition, synonyms, pronounciation):
     def verp(event = None): # opposite of prev lol
         if ind[0] < len(definition) - 1:
             ind[0] += 1
+            if not definition:
+                definition = ["Definition Not Found"]
             showDef()
     def prev(event = None):
         if ind[0] > 0:
             ind[0] -= 1
+            if not definition:
+                definition = ["Definition Not Found"]
             showDef()
     nav = tk.Frame(definitionWindow, bg = "black")
     nav.pack(side = "bottom", fill = "x", pady = 8, padx = 10)
@@ -140,7 +144,8 @@ def meaning(info, summary, definition, synonyms, pronounciation):
     content = tk.Text(textFrame, font = ("Lucida Grande", 10), fg = "white", bg = "black", wrap = "word")
     content.pack(padx = 15, pady = 10, fill = "both", expand = True)
     scrollbar.config(command = content.yview)
-    
+    if not definition:
+        definition = ["Definition Not Found"]
     showDef()
 def switch(currentWindow, targetWindow, info, summary, definition, synonyms, pronounciation):
     currentWindow.destroy()

@@ -9,7 +9,7 @@ def isNumberedDef(str):
 def getMeaning(word):
     word = word.upper()
     f = gzip.open("dictionary.txt.gz", "rt")
-    anchor = 0
+    anchor = None
     definition = []
     lookForDef = False
     line = f.readline()
@@ -49,6 +49,9 @@ def getMeaning(word):
 def getPronounciation(anchor):
     
     f = gzip.open("dictionary.txt.gz", "rt")
+    if anchor is None:
+        f.close()
+        return "Pronunciation Not Found"
     for index, line in enumerate(f):
         if index == anchor + 1:
             line = line.strip()
