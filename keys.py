@@ -8,20 +8,21 @@ import window
 key = Controller()
 def onHotKey():
     initialWord = pyperclip.paste()
-    #key.release(keyboard.Key.shift)
+    
     pyperclip.copy("")
-    time.sleep(0.1)
-    if pyperclip.paste() == "":
-        return
+    key.release(keyboard.Key.shift)
+    key.release(keyboard.Key.shift_r)
+    time.sleep(0.05)
+    
     with key.pressed(keyboard.Key.cmd):
         key.press('c')
         key.release('c')
     time.sleep(0.1)
     word = pyperclip.paste()
+    pyperclip.copy(initialWord)
     if not word.strip():
         return
     word = word.strip(".,!?;:\"'()[]“”‘’").lower()
-    pyperclip.copy(initialWord)
     print(word)
     sendToWindow.sendToWindow(word)
     
