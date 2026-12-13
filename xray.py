@@ -59,6 +59,10 @@ def getPdfOrUrl():
     if subprocess.run(["pgrep", "-x", "Preview"], capture_output = True).returncode != 0:
         return None
     script = """
+    tell application "System Events"
+        set frontApp to name of first application process whose frontmost is true
+    end tell
+    if frontApp is "Preview" then
         tell application "Preview"
             if (count of documents) > 0 then
                 return path of front document
@@ -66,7 +70,8 @@ def getPdfOrUrl():
                 return ""
             end if
         end tell
-        """
+    end if
+    """
     result = subprocess.run(["osascript", "-e", script], capture_output = True, text = True)
     filepath = result.stdout.strip()
     if filepath:
