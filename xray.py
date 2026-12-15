@@ -90,7 +90,7 @@ def getPdfOrUrl():
         return None
 def getXraySummary(word, context):
     strContext = "\n".join(context)
-    x = strContext.indexOf(word)
+    x = strContext.find(word)
     strContext = strContext[x - 3000:x + 3000] if x != -1 else strContext
     if strContext.strip():
         prompt = f"Summarize the following context with respect to the word '{word}':\n\n{strContext} in strictly 100 words or less. Do not give me any context or headers, just one block of text with the summary. Keep the focus on the word " + word + " since this is supposed to be a summary of how that word is used in context of this article"

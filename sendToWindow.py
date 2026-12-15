@@ -2,11 +2,17 @@ import wiki
 import defi
 import window
 import xray
+import threading
 def sendToWindow(word):
+    source = xray.getPdfOrUrl()
     summary = wiki.getWikipediaSummary(word)
     otherStuff = defi.formatParams(word)
     otherStuff.append(summary)
-    info = xray.getXraySummary(word, xray.getRelevantPages(word, xray.getPdfOrUrl()))
+    xrayInfo = ["X-Ray Summary Loading"]
+    def fetch():
+        xrayInfo[0] = xray.getXraySummary(word, xray.getRelevantPages(word, source))
+    threading.Thread(target = fetch, daemon = True).start()
+    #info = xray.getXraySummary(word, xray.getRelevantPages(word, xray.getPdfOrUrl()))
     if len(word) > 120:
         info = "<Content too long to display>"
         summary = "<Content too long to display>"

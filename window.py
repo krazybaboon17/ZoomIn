@@ -16,11 +16,12 @@ def defaultWindow():
     label = tk.Label(defaultWindow, text = "ZoomIn Running", fg = "white", bg = "black", padx = 10, pady = 10)
     label.pack(pady = 5)
 def popup(info = "info", summary = "summary", definition = "definition", synonyms = "synonyms", pronounciation = "pronounciation"):
-    
     window.after(0, lambda: doPopup(info, summary, definition, synonyms, pronounciation))
 def doPopup(info = "info", summary = "summary", definition = "definition", synonyms = "synonyms", pronounciation = "pronounciation"):
     for child in window.winfo_children():
         child.destroy()
+    #while (info == "X-Ray Summary Loading" or summary == "Wiki Summary Loading" or definition == "Definition Loading" or synonyms == "Synonyms Loading" or pronounciation == "Pronunciation Loading"):
+    #    window.update()
     meaning(info, summary, definition, synonyms, pronounciation)
 def xRay(info, summary, definition, synonyms, pronounciation):
     for child in window.winfo_children():
@@ -55,6 +56,19 @@ def xRay(info, summary, definition, synonyms, pronounciation):
     content.delete("1.0", "end")
     content.insert("1.0", info)
     content.config(state = "disabled")
+
+    def updateContent():
+        if title.cget("text") != "X-Ray":
+            return
+        if info[0] != "X-Ray Summary Loading":
+            content.config(state = "normal")
+            content.delete("1.0", "end")
+            content.insert("1.0", info[0])
+            content.config(state = "disabled")
+        else:
+            window.after(200, updateContent)
+    if info[0] == "X-Ray Summary Loading":
+        window.after(200, updateContent)
 def wiki(info, summary, definition, synonyms, pronounciation):
     for child in window.winfo_children():
         child.destroy()

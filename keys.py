@@ -4,7 +4,7 @@ import pyperclip
 import time
 import sendToWindow
 import window
-
+import threading
 key = Controller()
 def onHotKey():
     initialWord = pyperclip.paste()
@@ -24,7 +24,7 @@ def onHotKey():
         return
     word = word.strip(".,!?;:\"'()[]“”‘’").lower()
     print(word)
-    sendToWindow.sendToWindow(word)
+    threading.Thread(target = sendToWindow.sendToWindow, args = (word,), daemon = True).start()
     
 hotkey = keyboard.GlobalHotKeys({
     '<ctrl>+<shift>+k': onHotKey,
