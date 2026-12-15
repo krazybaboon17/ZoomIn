@@ -36,7 +36,8 @@ def xRay(info, summary, definition, synonyms, pronounciation):
 
 
 
-    title = tk.Label(xRayWindow, text = "X-Ray", font = ("Lucida Grande", 16), fg = "white", bg = "black").pack()
+    title = tk.Label(xRayWindow, text = "X-Ray", font = ("Lucida Grande", 16), fg = "white", bg = "black")
+    title.pack()
     underline = tk.Frame(xRayWindow, height = 2, width = 300, bg = "white").pack()
     #content = tk.Label(xRayWindow, text = "\n" + info, font = ("Lucida Grande", 10), fg = "white", bg = "black", wraplength = 350).pack()
     close = tk.Button(xRayWindow, text = "Close", command = lambda: switch(xRayWindow, "defaultWindow", "useless", "useless", "useless", "useless", "useless")).pack(side = "bottom", pady = 10)
@@ -58,8 +59,12 @@ def xRay(info, summary, definition, synonyms, pronounciation):
     content.config(state = "disabled")
 
     def updateContent():
-        if title.cget("text") != "X-Ray":
+        if not xRayWindow.winfo_exists("text") != "X-Ray":
             return
+        if isinstance(info, list):
+            info = info[0]
+        else:
+            info = info
         if info[0] != "X-Ray Summary Loading":
             content.config(state = "normal")
             content.delete("1.0", "end")

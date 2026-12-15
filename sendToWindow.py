@@ -16,5 +16,5 @@ def sendToWindow(word):
     if len(word) > 120:
         info = "<Content too long to display>"
         summary = "<Content too long to display>"
-    window.popup(info, "\n\n" + summary, otherStuff[0], otherStuff[2], otherStuff[1])
+    window.popup(xrayInfo, "\n\n" + summary, otherStuff[0], otherStuff[2], otherStuff[1])
 
