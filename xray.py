@@ -1,8 +1,9 @@
 from pypdf import PdfReader
 import subprocess
 import requests
-
+import urllib  
 import trafilatura
+import os
 
 API_URL = "https://xrayapi-two.vercel.app/xray/index"
 
@@ -12,11 +13,17 @@ def getRelevantPages(word, file):
         return ""
     if isinstance(file, str) and file.startswith("urlContent"):
         return [file[len("urlContent"):]]
-    reader = PdfReader(file)
+    try :
+        reader = PdfReader(file)
+    except Exception as e:
+        print(f"Error reading PDF: {e}")
+        return []
     x = []
     for page in reader.pages:
         if word.lower() in (page.extract_text() or "").lower():
             x.append(page.extract_text())
+    if x == []:
+        x = reader.pages[-2].extract_text() + reader.pages[-1].extract_text()
     return x
 def getUrl():
     script = """
@@ -35,12 +42,14 @@ def getUrl():
     url = result.stdout.strip()
     if result.stderr:
         print("Error getting URL:", result.stderr)
-    print(url)
     
     if "pdf" in url.lower():
         print("entered")
         import io
         return io.BytesIO(requests.get(url).content)
+    if url.startswith("file://"):
+        url = urllib.parse.unquote(url[len("file://"):])
+        return url
     if url.startswith("http"):
         print(url)
         fetched = trafilatura.fetch_url(url)
@@ -65,7 +74,7 @@ def getPdfOrUrl():
     if frontApp is "Preview" then
         tell application "Preview"
             if (count of documents) > 0 then
-                return path of front document
+                return POSIX path of (file of front document as alias)
             else
                 return ""
             end if
@@ -74,22 +83,28 @@ def getPdfOrUrl():
     """
     result = subprocess.run(["osascript", "-e", script], capture_output = True, text = True)
     filepath = result.stdout.strip()
-    if filepath:
+    if filepath and filepath.lower().endswith(".pdf") and os.path.exists(filepath):
         print(filepath)
         return filepath
     else:
         return None
 def getXraySummary(word, context):
-    strContext = "\n".join(context)[:6000]
+    strContext = "\n".join(context)
+    x = strContext.indexOf(word)
+    strContext = strContext[x - 3000:x + 3000] if x != -1 else strContext
     if strContext.strip():
         prompt = f"Summarize the following context with respect to the word '{word}':\n\n{strContext} in strictly 100 words or less. Do not give me any context or headers, just one block of text with the summary. Keep the focus on the word " + word + " since this is supposed to be a summary of how that word is used in context of this article"
     else:
         prompt = "Act like a Kindle X-Ray feature for the word: " + word + " and give me a summary like Kindle X-Ray does. Keep in mind, I am not able to give you context like Kindle X-Ray does because the context was not retrievable in strictly 100 words or less. Do not give me any context or headers, just one block of text with the summary. Keep the focus on the word " + word + " since this is supposed to be a summary of how that word is used in context of this article"
-    result = requests.post(
+    try:
+        result = requests.post(
         API_URL,
         data = prompt.encode("utf-8"),
         timeout = 60,
-    )
+        )
+    except requests.exceptions.RequestException as e:
+        print(f"Error during request: {e}")
+        return "<Error retrieving summary>"
     result.raise_for_status()
     return result.text.strip()
 
