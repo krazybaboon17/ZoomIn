@@ -10,7 +10,11 @@ def sendToWindow(word):
     otherStuff.append(summary)
     xrayInfo = ["X-Ray Summary Loading"]
     def fetch():
-        xrayInfo[0] = xray.getXraySummary(word, xray.getRelevantPages(word, source))
+        try:
+            xrayInfo[0] = xray.getXraySummary(word, xray.getRelevantPages(word, source))
+        except Exception as e:
+            print(f"Error fetching X-Ray summary: {e}")
+            xrayInfo[0] = "Error fetching X-Ray summary"
     threading.Thread(target = fetch, daemon = True).start()
     #info = xray.getXraySummary(word, xray.getRelevantPages(word, xray.getPdfOrUrl()))
     if len(word) > 120:

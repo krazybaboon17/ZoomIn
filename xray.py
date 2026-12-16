@@ -22,8 +22,8 @@ def getRelevantPages(word, file):
     for page in reader.pages:
         if word.lower() in (page.extract_text() or "").lower():
             x.append(page.extract_text())
-    if x == []:
-        x = reader.pages[-2].extract_text() + reader.pages[-1].extract_text()
+    if not x:
+        x = [p.extract_text() for p in reader.pages[:2]]
     return x
 def getUrl():
     script = """
@@ -90,8 +90,8 @@ def getPdfOrUrl():
         return None
 def getXraySummary(word, context):
     strContext = "\n".join(context)
-    x = strContext.find(word)
-    strContext = strContext[x - 3000:x + 3000] if x != -1 else strContext
+    x = strContext.lower().find(word.lower())
+    strContext = strContext[max(0, x - 3000): x + 3000] if x != -1 else strContext
     if strContext.strip():
         prompt = f"Summarize the following context with respect to the word '{word}':\n\n{strContext} in strictly 100 words or less. Do not give me any context or headers, just one block of text with the summary. Keep the focus on the word " + word + " since this is supposed to be a summary of how that word is used in context of this article"
     else:
@@ -102,10 +102,11 @@ def getXraySummary(word, context):
         data = prompt.encode("utf-8"),
         timeout = 60,
         )
+        result.raise_for_status()
     except requests.exceptions.RequestException as e:
         print(f"Error during request: {e}")
         return "<Error retrieving summary>"
-    result.raise_for_status()
+    
     return result.text.strip()
 
 
