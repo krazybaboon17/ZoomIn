@@ -55,24 +55,22 @@ def xRay(info, summary, definition, synonyms, pronounciation):
 
     content.config(state = "normal")
     content.delete("1.0", "end")
-    content.insert("1.0", info)
+    initialText = info[0] if isinstance(info, list) else info
+    content.insert("1.0", initialText)
     content.config(state = "disabled")
 
     def updateContent():
-        if not xRayWindow.winfo_exists("text") != "X-Ray":
+        if not xRayWindow.winfo_exists():
             return
-        if isinstance(info, list):
-            info = info[0]
-        else:
-            info = info
-        if info[0] != "X-Ray Summary Loading":
+        text = info[0] if isinstance(info, list) else info
+        if text != "X-Ray Summary Loading":
             content.config(state = "normal")
             content.delete("1.0", "end")
-            content.insert("1.0", info[0])
+            content.insert("1.0", text)
             content.config(state = "disabled")
         else:
             window.after(200, updateContent)
-    if info[0] == "X-Ray Summary Loading":
+    if initialText == "X-Ray Summary Loading":
         window.after(200, updateContent)
 def wiki(info, summary, definition, synonyms, pronounciation):
     for child in window.winfo_children():
