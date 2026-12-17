@@ -7,8 +7,15 @@ window = tk.Tk()
 window.overrideredirect(False)
 window.overrideredirect(True)
 window.withdraw()
+window.attributes("-topmost", True)
+def forceTopLayer(win):
+    win.attributes("-topmost", True)
+    win.lift()
+    win.after(100, lambda: forceTopLayer(win))
 def defaultWindow():
     defaultWindow = tk.Toplevel(window)
+    defaultWindow.attributes("-topmost", True)
+    forceTopLayer(defaultWindow)
     defaultWindow.config(bg = "black")
     defaultWindow.overrideredirect(False)
     defaultWindow.overrideredirect(True)
@@ -29,6 +36,8 @@ def xRay(info, summary, definition, synonyms, pronounciation):
     if wikiWindow != None:
         wikiWindow.destroy()
     xRayWindow = tk.Toplevel(window)
+    xRayWindow.attributes("-topmost", True)
+    forceTopLayer(xRayWindow)
     xRayWindow.overrideredirect(False)
     xRayWindow.overrideredirect(True)
     xRayWindow.geometry("400x300+0+0")
@@ -78,6 +87,8 @@ def wiki(info, summary, definition, synonyms, pronounciation):
     if xRayWindow != None:
         xRayWindow.destroy()
     wikiWindow = tk.Toplevel(window)
+    wikiWindow.attributes("-topmost", True)
+    forceTopLayer(wikiWindow)
     wikiWindow.overrideredirect(False)
     wikiWindow.overrideredirect(True)
     wikiWindow.geometry("400x300+0+0")
@@ -116,6 +127,8 @@ def meaning(info, summary, definition, synonyms, pronounciation):
             allDefs += "\n\n"
     fullText = allDefs + "\n\nSynonyms: " + str(synonyms) + "\n\nPronunciation: " + str(pronounciation)
     definitionWindow = tk.Toplevel(window)    
+    definitionWindow.attributes("-topmost", True)
+    forceTopLayer(definitionWindow)
     definitionWindow.overrideredirect(False)
     definitionWindow.overrideredirect(True)
     definitionWindow.geometry("400x300+0+0")

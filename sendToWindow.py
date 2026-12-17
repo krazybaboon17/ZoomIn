@@ -3,7 +3,12 @@ import defi
 import window
 import xray
 import threading
+global recentWords
+recentWords = []
 def sendToWindow(word):
+    recentWords.append(word)
+    if (len(recentWords) > 15):
+        recentWords.pop(0)
     source = xray.getPdfOrUrl()
     summary = wiki.getWikipediaSummary(word)
     otherStuff = defi.formatParams(word)
