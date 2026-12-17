@@ -63,11 +63,11 @@ def getMeaning(word):
         if word.endswith("ly"):
             word = word[:-2]
             return getMeaning(word)
-        if word.endswith("s"):
-            word = word[:-1]
-            return getMeaning(word)
         if word.endswith("ness"):
             word = word[:-4]
+            return getMeaning(word)
+        if word.endswith("s"):
+            word = word[:-1]
             return getMeaning(word)
         if  word.endswith("ment"):
             word = word[:-4]
@@ -182,12 +182,13 @@ def getSynonyms(word):
     if word.endswith("ly"):
         word = word[:-2]
         return getSynonyms(word)
-    if word.endswith("s"):
-        word = word[:-1]
-        return getSynonyms(word)
     if word.endswith("ness"):
         word = word[:-4]
         return getSynonyms(word)
+    if word.endswith("s"):
+        word = word[:-1]
+        return getSynonyms(word)
+    
     if  word.endswith("ment"):
         word = word[:-4]
         return getSynonyms(word)
