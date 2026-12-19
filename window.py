@@ -22,7 +22,7 @@ def forceTopLayer(win):
     x, y = win.winfo_pointerxy()
     a, b = win.winfo_rootx(), win.winfo_rooty()
 
-    hovering = (a <= x <= a + win.winfo_width() and b - 28 <= y <= b + win.winfo_height())
+    hovering = (a <= x <= a + win.winfo_width() and b <= y <= b + win.winfo_height())
     if hasattr(win, "_bar"):
         if hovering:
             win._bar.place(x = 0, y = 0, relwidth = 1, height = 20)
@@ -45,7 +45,7 @@ def defaultWindow():
     defaultWindow.config(bg = "black")
     defaultWindow.overrideredirect(False)
     defaultWindow.overrideredirect(True)
-    
+    defaultWindow.geometry("+0+0")
     label = tk.Label(defaultWindow, text = "ZoomIn Running", fg = "white", bg = "black", padx = 10, pady = 10)
     label.pack(pady = 5)
 def popup(info = "info", summary = "summary", definition = "definition", synonyms = "synonyms", pronounciation = "pronounciation", recentWords = []):
@@ -300,7 +300,7 @@ def xRay(info, summary, definition, synonyms, pronounciation, recentWords):
     copyButton = tk.Button(
         xRayWindow,
         text = "Copy",
-        command = lambda: doCopy(copyButton, initialText)
+        command = lambda: doCopy(copyButton, content.get("1.0", "end").strip())
     )
     copyButton.place(relx=1.0, x = -10, y = 6, anchor = "ne")
 
@@ -488,7 +488,7 @@ def meaning(info, summary, definition, synonyms, pronounciation, recentWords):
 def switch(currentWindow, targetWindow, info, summary, definition, synonyms, pronounciation, recentWords):
     global lastPos
     if targetWindow != "defaultWindow":
-        lastPos = currentWindow.winfo_x(), currentWindow.winfo_y()
+        lastPos = currentWindow.winfo_rootx(), currentWindow.winfo_rooty() - 32
     else:
         lastPos = None
     currentWindow.destroy()
@@ -509,11 +509,15 @@ def doCopy(button, text):
     button.config(text = "Copied!")
 def placeWindow(window, size = "400x300"):
     global lastPos
+    w, h = map(int, size.split("x"))
     if lastPos is not None:
-        window.geometry(f"+{lastPos[0]}+{lastPos[1]}")
+        window.geometry(f"{size}+{lastPos[0]}+{lastPos[1]}")
     else:
         x, y = window.winfo_pointerxy()
         if x >= 0 and y >= 0:
-            window.geometry(f"{size}+{x}+{y}")
+            xPos = max(0, x - w)
+            yPos = max(0, y - h)
+            lastPos = (xPos, yPos)
+            window.geometry(f"{size}+{xPos}+{yPos}")
         else:
             window.geometry(size +"+0+0")
