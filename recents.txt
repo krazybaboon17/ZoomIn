@@ -1,1 +1,1 @@
-default,buttons,requirements,buttons,opens,fallback,look,spawn,better,buttons,spawn,better,fix,after,mode,error,finishing,no,look,buttons,other,window,calls,definition,
+better,fix,after,mode,error,finishing,no,look,buttons,other,window,calls,definition,requirements,requirements,requirements,requirements,requirements,requirements,requirements,def getmeaning(word):,make,hovered,after,requirements,spawn,copying,look,requirements,light,online,calls,the,error,requirements,

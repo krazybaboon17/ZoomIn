@@ -1,6 +1,10 @@
 import gzip
 import random
 from pathlib import Path
+import subprocess
+import requests
+
+wifi = "Active : TRUE" in subprocess.getoutput("ipconfig getsummary en0")
 
 baseD = Path(__file__).resolve().parent
 dictionaryPath = baseD / "dictionary.txt.gz"
@@ -10,8 +14,23 @@ def isNumberedDef(str):
         return False
     start, rest = str.split(". ", 1)
     return start.isdigit() and (not rest or rest[0] != "(")
+def getDef(word):
+    print("using fallback option yessir")
+    host = "api.dictionaryapi.dev"
+    path = f"/api/v2/entries/en/{word.strip()}"
+    url = f"https://{host}{path}"
+    response = requests.get(url, timeout = 10)
+    if response.status_code != 200:
+        return None
+    data = response.json()
+    definitions = []
+    for entry in data:
+        for meaning in entry.get("meanings", []):
+            for definition in meaning.get("definitions", []):
+                definitions.append(definition.get("definition"))
+    return definitions
 def getMeaning(word):
-    word = word.upper()
+    word = word.strip(".,!?;:\"'()[]“”‘’").upper()
     f = gzip.open(dictionaryPath, "rt")
     anchor = None
     definition = []
@@ -237,6 +256,9 @@ def formatParams(word):
     
     params = []
     definition, anchor = getMeaning(word)
+    wifi = "Active : TRUE" in subprocess.getoutput("ipconfig getsummary en0")
+    if (definition == None or definition == []) and wifi:
+        definition = getDef(word)
     definition = [d.strip() for d in definition]
     pronunciation = getPronounciation(anchor)
     synonyms = getSynonyms(word)
@@ -245,6 +267,8 @@ def formatParams(word):
     params.append(pronunciation)
     params.append(synonyms)
     return params
+
+
 
 
     
