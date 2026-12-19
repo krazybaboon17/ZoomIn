@@ -12,6 +12,12 @@ window.overrideredirect(True)
 window.withdraw()
 window.attributes("-topmost", True)
 lastPos = None
+c1 = "black"
+c2 = "white"
+offon = tk.StringVar(value="on")
+
+online = tk.BooleanVar(value = False)
+defLang = "Spanish"
 def forceTopLayer(win):
     if not win.winfo_exists():
         return
@@ -56,7 +62,83 @@ def doPopup(info = "info", summary = "summary", definition = "definition", synon
     #while (info == "X-Ray Summary Loading" or summary == "Wiki Summary Loading" or definition == "Definition Loading" or synonyms == "Synonyms Loading" or pronounciation == "Pronunciation Loading"):
     #    window.update()
     meaning(info, summary, definition, synonyms, pronounciation, recentWords)
+def settings(prevWindow):
+    global c1, c2, offon, defLang, online
+    for child in window.winfo_children():
+        child.destroy()
+    settingsWindow = tk.Toplevel(window)
+    createTitleBar(settingsWindow)
+    settingsWindow.attributes("-topmost", True)
+    forceTopLayer(settingsWindow)
+    settingsWindow.overrideredirect(False)
+    settingsWindow.overrideredirect(True)
+    x, y = settingsWindow.winfo_pointerxy()
+    if x>= 0 and y >= 0:
+        settingsWindow.geometry(f"400x300+{x}+{y}")
+    else:
+        settingsWindow.geometry("400x300+0+0")
+    placeWindow(settingsWindow)
+    settingsWindow.configure(bg = "black")
+    label = tk.Label(settingsWindow, text = "Settings", fg = "white", bg = "black", padx = 10, pady = 10)
+    label.pack(pady = 5)
+    underline = tk.Frame(
+        settingsWindow, 
+        height = 2, 
+        width = 300, 
+        bg = "white"
+    ).pack()
+    backToWindow = tk.Button(
+        settingsWindow,
+        text = "Back",
+        command = lambda: switch(settingsWindow, prevWindow, "useless", "useless", "useless", "useless", "useless", ["useless"])
+    )
+    backToWindow.place(x = 10, y = 6, anchor = "nw")
+    def toggleDarkMode():
+        if offon.get() == "on":
+           c1 = "black"
+           c2 = "white"
+            
+        else:
+            c1 = "white"
+            c2 = "black"
+    darkModeSwitch = tk.Checkbutton(
+        settingsWindow,
+        text = "Enable Dark Mode",
+        variable = offon,
+        onvalue = "on",
+        offvalue = "off",
+        fg = "white",
+        bg = "black",
+        selectcolor = "black",
+        command = toggleDarkMode,
+    )
+    darkModeSwitch.place(x = 10, y = 50, anchor = "nw")
 
+    print(f"Online dictionary set to: {online.get()}")
+    onlineButton = tk.Checkbutton(
+        settingsWindow,
+        text = "Online Dictionary (default: offline)",
+        variable = online,
+        onvalue = True,
+        offvalue = False,
+        fg = "white",
+        bg = "black",
+        selectcolor = "black",
+    )
+    
+    onlineButton.place(x = 10, y = 70, anchor = "nw")
+    second = ttk.Combobox(
+        settingsWindow,
+        textvariable = tk.StringVar(value = "English"),
+        values = ["Spanish", "French", "German", "Italian", "Portuguese", "Korean", "Hindi"],
+        state = "readonly",
+
+    )
+    second.current(0)
+    second.place(x = 10, y = 90, anchor = "nw")
+    def updateLang():
+        defLang = second.get()
+    second.bind("<<ComboboxSelected>>", lambda event: updateLang())
 def translation(info, summary, definition, synonyms, pronounciation, recentWords):
     for child in window.winfo_children():
         child.destroy()
@@ -474,6 +556,14 @@ def meaning(info, summary, definition, synonyms, pronounciation, recentWords):
     )
     copyButton.place(relx=1.0, x = -10, y = 6, anchor = "ne")
 
+    settingsButton = tk.Button(
+        definitionWindow,
+        text = "Settings",
+        command = lambda: switch(definitionWindow, "settings", "useless", "useless", "useless", "useless", "useless", ["useless"], "meaning")
+    )
+    
+    settingsButton.place(x = 10, y = 6, anchor = "nw")
+
     textFrame = tk.Frame(definitionWindow, bg = "black")
     textFrame.pack(padx = 12, pady = 8, fill = "both", expand = True)
     #scrollbar = tk.Scrollbar(textFrame)
@@ -485,7 +575,7 @@ def meaning(info, summary, definition, synonyms, pronounciation, recentWords):
     if not definition:
         definition = ["Definition Not Found"]
     showDef()
-def switch(currentWindow, targetWindow, info, summary, definition, synonyms, pronounciation, recentWords):
+def switch(currentWindow, targetWindow, info, summary, definition, synonyms, pronounciation, recentWords, prevName = None):
     global lastPos
     if targetWindow != "defaultWindow":
         lastPos = currentWindow.winfo_rootx(), currentWindow.winfo_rooty() - 32
@@ -504,6 +594,8 @@ def switch(currentWindow, targetWindow, info, summary, definition, synonyms, pro
         recents(info, summary, definition, synonyms, pronounciation, recentWords)
     elif targetWindow == "translation":
         translation(info, summary, definition, synonyms, pronounciation, recentWords)
+    elif targetWindow == "settings":
+        settings(prevName)
 def doCopy(button, text):
     pyperclip.copy(text)
     button.config(text = "Copied!")
