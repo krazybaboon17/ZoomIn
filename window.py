@@ -472,11 +472,24 @@ def xRay(info, summary, definition, synonyms, pronounciation, recentWords):
     def insertFormatted(text):
         content.config(state = "normal")
         content.delete("1.0", "end")
-        for i, part in enumerate(text.split("*")):
-            if i % 2 == 1:
-                content.insert("end", part, "bold")
-            else:
-                content.insert("end", part)
+        text = text.replace("**", "*")
+        i = 0
+        while i < len(text):
+            start = text.find("*", i)
+            if start == -1:
+                content.insert("end", text[i:])
+                break
+            if start + 1 < len(text) and text[start + 1] == " ":
+                content.insert("end", text[i:start])
+                i = start + 1
+                continue
+            end = text.find("*", start + 1)
+            if end == -1:
+                content.insert("end", text[i:])
+                break
+            content.insert("end", text[i:start])
+            content.insert("end", text[start + 1:end], "bold")
+            i = end + 1
     global c1, c2
     for child in window.winfo_children():
         child.destroy()
