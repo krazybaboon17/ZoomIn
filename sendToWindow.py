@@ -3,8 +3,12 @@ import defi
 import window
 import xray
 import threading
+from pathlib import Path
+appDir = Path.home() / ".zoomin"
+appDir.mkdir(parents=True, exist_ok=True)
+recentsPath = appDir / "recents.txt"
 global recentWords
-with open("recents.txt", "r") as f:
+with open(recentsPath, "r") as f:
     x = f.read()
 recentWords = [w.strip() for w in x.split(",") if w.strip()][-15:]
 
@@ -12,7 +16,7 @@ def sendToWindow(word, online):
     if not recentWords or recentWords[-1] != word:
         recentWords.append(word)
     recentWords[:] = [w for w in recentWords if w][-15:]
-    with open("recents.txt", "w") as f:
+    with open(recentsPath, "w") as f:
         f.write(",".join(recentWords))
     """recentWords.append(word)
     if (len(recentWords) > 15):

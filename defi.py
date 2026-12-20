@@ -5,12 +5,12 @@ import subprocess
 import requests
 from datamuse import Datamuse
 import eng_to_ipa as ipa
-
+import sys
 api = Datamuse()
 
 wifi = "Active : TRUE" in subprocess.getoutput("ipconfig getsummary en0")
 
-baseD = Path(__file__).resolve().parent
+baseD = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 dictionaryPath = baseD / "dictionary.txt.gz"
 thesaurusPath = baseD / "thesaurus.txt.gz"
 def isNumberedDef(str):

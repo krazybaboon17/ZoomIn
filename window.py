@@ -2,6 +2,7 @@ import tkinter as tk
 #im a code hoarder i dont delete nun i js comment it
 from tkinter import ttk
 import customtkinter as ctk
+from pathlib import Path
 window = None
 xRayWindow = None
 wikiWindow = None
@@ -26,15 +27,18 @@ offon = tk.StringVar(value="on")
 
 online = tk.BooleanVar(value = False)
 defLang = "Spanish"
-
-with open("settings.txt", "r") as f:
-    lines = f.readlines()
-    if len(lines) >= 5:
-        c1 = lines[0].strip()
-        c2 = lines[1].strip()
-        offon.set(lines[2].strip())
-        online.set(lines[3].strip() == "True")
-        defLang = lines[4].strip()
+appDir = Path.home() / ".zoomin"
+appDir.mkdir(parents=True, exist_ok=True)
+setPath = appDir / "settings.txt"
+if setPath.exists():
+    with open(setPath, "r") as f:
+        lines = f.readlines()
+        if len(lines) >= 5:
+            c1 = lines[0].strip()
+            c2 = lines[1].strip()
+            offon.set(lines[2].strip())
+            online.set(lines[3].strip() == "True")
+            defLang = lines[4].strip()
 c3 = "#1F1F1F" if offon.get() == "on" else "#E5E5E5"
 
 thing = [c1, c2, offon.get(), online.get(), defLang]
@@ -836,7 +840,7 @@ def betterButton(parent, text, command, active = False):
         font=("Helvetica Neue", 10, "bold" if active else "normal"),
     )
 def saveSettings():
-    
-    with open("settings.txt", "w") as f:
+    appDir.mkdir(parents=True, exist_ok=True)
+    with open(setPath, "w") as f:
         for item in thing:
             f.write(str(item) + "\n")
