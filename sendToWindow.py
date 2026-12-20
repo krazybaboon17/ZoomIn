@@ -4,36 +4,28 @@ import window
 import xray
 import threading
 global recentWords
-f = open("recents.txt", "r")  
-x = f.readline()  
-f.close()
-f = open("recents.txt", "w")
-if len(x) < 1:
-    recentWords = []
-else:
-    for i in range(len(x) - 1):
-        if not (x[i + 1] == "," and x[i] == ","):
-            f.write(x[i])
-    
-    recentWords = x.strip().split(",")
-    for i in range(len(recentWords)):
-        if recentWords[i] == "":
-            recentWords.pop(i)
-            break
-f.close()
+with open("recents.txt", "r") as f:
+    x = f.read()
+recentWords = [w.strip() for w in x.split(",") if w.strip()][-15:]
 
 def sendToWindow(word, online):
+
     recentWords.append(word)
+    recentWords[:] = [w for w in recentWords if w][-15:]
+    with open("recents.txt", "w") as f:
+        f.write(",".join(recentWords))
+    """recentWords.append(word)
+    if (len(recentWords) > 15):
+        recentWords.pop(0)
     f = open("recents.txt", "w")
     for i in range(len(recentWords)):
         if recentWords[i] == "":
             recentWords.pop(i)
             break
-    for word in recentWords:
-        f.write(word + ",")
+    for w in recentWords:
+        f.write(w + ",")
     f.close()
-    if (len(recentWords) > 15):
-        recentWords.pop(0)
+    """
     print(recentWords)
     source = xray.getPdfOrUrl()
     summary = wiki.getWikipediaSummary(word)

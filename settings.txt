@@ -1,0 +1,5 @@
+#F5F5F7
+#1C1C1E
+off
+False
+Korean

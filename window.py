@@ -4,6 +4,7 @@ import customtkinter as ctk
 window = None
 xRayWindow = None
 wikiWindow = None
+
 import sendToWindow
 import pyperclip
 from googletrans import Translator
@@ -18,8 +19,20 @@ c2 = "#F5F5F7"
 c3 = "#3A3A3C"
 offon = tk.StringVar(value="on")
 
+
 online = tk.BooleanVar(value = False)
 defLang = "Spanish"
+
+with open("settings.txt", "r") as f:
+    lines = f.readlines()
+    if len(lines) >= 5:
+        c1 = lines[0].strip()
+        c2 = lines[1].strip()
+        offon.set(lines[2].strip())
+        online.set(lines[3].strip() == "True")
+        defLang = lines[4].strip()
+
+thing = [c1, c2, offon.get(), online.get(), defLang]
 def forceTopLayer(win):
     global c1, c2
     if not win.winfo_exists():
@@ -98,19 +111,28 @@ def settings(prevWindow = None, info = "info", summary = "summary", definition =
     backToWindow = betterButton(
         settingsWindow,
         text = "Back",
-        command = lambda: switch(settingsWindow, prevWindow, info, summary, definition, synonyms, pronounciation, recentWords, ["useless"])
+        command = lambda: switch(settingsWindow, prevWindow, info, summary, definition, synonyms, pronounciation, recentWords)
     )
     backToWindow.place(x = 10, y = 6, anchor = "nw")
     def toggleDarkMode():
         
         global c1, c2
+        global thing
         if offon.get() == "on":
            c1 = "#1C1C1E"
            c2 = "#F5F5F7"
-            
+           thing[0] = c1
+           thing[1] = c2
         else:
             c1 = "#F5F5F7"
             c2 = "#1C1C1E"
+            thing[0] = c1
+            thing[1] = c2
+        thing[2] = offon.get()
+        thing[3] = online.get()
+        thing[4] = defLang
+        saveSettings()
+            
     darkModeSwitch = tk.Checkbutton(
         settingsWindow,
         text = "Enable Dark Mode",
@@ -124,7 +146,9 @@ def settings(prevWindow = None, info = "info", summary = "summary", definition =
     )
     darkModeSwitch.place(x = 10, y = 50, anchor = "nw")
 
-    print(f"Online dictionary set to: {online.get()}")
+    def toggleOnline():
+        thing[3] = online.get()
+        saveSettings()
     onlineButton = tk.Checkbutton(
         settingsWindow,
         text = "Online Dictionary (default: offline)",
@@ -134,6 +158,7 @@ def settings(prevWindow = None, info = "info", summary = "summary", definition =
         fg = c2,
         bg = c1,
         selectcolor = c1,
+        command = toggleOnline,
     )
     
     onlineButton.place(x = 10, y = 70, anchor = "nw")
@@ -142,7 +167,6 @@ def settings(prevWindow = None, info = "info", summary = "summary", definition =
         textvariable = tk.StringVar(value = "English"),
         values = ["Spanish", "French", "German", "Italian", "Portuguese", "Korean", "Hindi"],
         state = "readonly",
-
     )
     options = ["Spanish", "French", "German", "Italian", "Portuguese", "Korean", "Hindi"]
     second.current(options.index(defLang))
@@ -150,6 +174,8 @@ def settings(prevWindow = None, info = "info", summary = "summary", definition =
     def updateLang():
         global defLang
         defLang = second.get()
+        thing[4] = defLang
+        saveSettings()
     second.bind("<<ComboboxSelected>>", lambda event: updateLang())
 def translation(info, summary, definition, synonyms, pronounciation, recentWords):
     global c1, c2
@@ -691,3 +717,7 @@ def betterButton(parent, text, command):
         text_color="#F5F5F7" if isDark else "#1D1D1F",
         font=("Lucida Grande", 11),
     )
+def saveSettings():
+    with open("settings.txt", "w") as f:
+        for item in thing:
+            f.write(str(item) + "\n")
