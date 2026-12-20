@@ -41,7 +41,7 @@ def sendToWindow(word, online):
     threading.Thread(target = fetch, daemon = True).start()
     #info = xray.getXraySummary(word, xray.getRelevantPages(word, xray.getPdfOrUrl()))
     if len(word) > 120:
-        info = "<Content too long to display>"
+        xrayInfo[0] = "<Content too long to display>"
         summary = "<Content too long to display>"
     window.popup(xrayInfo, "\n\n" + summary, otherStuff[0], otherStuff[1], otherStuff[2], recentWords)
 

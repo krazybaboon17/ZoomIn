@@ -281,7 +281,7 @@ def formatParams(word, online):
     else:
         definition, anchor = getMeaning(word)
         synonyms = getSynonyms(word)
-        if definition == None or definition == []:
+        if (definition == None or definition == []) and wifi:
             definition, anchor = getDef(word)
             synonyms = getSyns(word)
     if not definition:
