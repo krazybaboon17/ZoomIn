@@ -1,1 +1,1 @@
-mouse,requirements,definition,found,direct,- [ ] submit,buttons,light,light,definition,bundle,press,bundle,thesaurus,loading
+gradient,descent,propogation,training,neural,network,transformer,perceptron,sound,definition,demo,bundle

@@ -3,6 +3,10 @@ import random
 from pathlib import Path
 import subprocess
 import requests
+from datamuse import Datamuse
+import eng_to_ipa as ipa
+
+api = Datamuse()
 
 wifi = "Active : TRUE" in subprocess.getoutput("ipconfig getsummary en0")
 
@@ -134,8 +138,12 @@ def getMeaning(word):
     return definition, anchor
                 
 
-def getPronounciation(anchor):
-    
+def getPronounciation(word, anchor):
+    result = ipa.convert(word.strip(".,!?;:\"'()[]“”‘’").lower())
+    if result:
+        return f"/{result}/"
+    return "Pronunciation Not Found"
+    """
     f = gzip.open(dictionaryPath, "rt")
     if anchor is None:
         f.close()
@@ -170,6 +178,7 @@ def getPronounciation(anchor):
             pron = line
             f.close()
             return pron
+    """ #bro i did allat for a library to be able to do it better
 def getSynonyms(word):
     word = word.strip(".,!?;:\"'()[]“”‘’").lower()
     f = gzip.open(thesaurusPath, "rt")
@@ -252,6 +261,12 @@ def getSynonyms(word):
         word = word[:-3] + "y"
         return getSynonyms(word)
     return "No synonyms found"
+def getSyns(word):
+    wordNew = word.strip(".,!?;:\"()[]""''").lower()
+    returned = api.words(rel_syn=wordNew, max = 10)
+    if not returned:
+        returned = api.words(ml = wordNew, max = 10)
+    return ", ".join([item['word'] for item in returned[:5]] if returned else [])
 def formatParams(word, online):
     
     
@@ -259,21 +274,25 @@ def formatParams(word, online):
     wifi = "Active : TRUE" in subprocess.getoutput("ipconfig getsummary en0")
     if online and wifi:
         definition, anchor = getDef(word)
+        synonyms = getSyns(word)
         if definition == None or definition == []:
             definition, anchor = getMeaning(word)
+            synonyms = getSynonyms(word)
     else:
         definition, anchor = getMeaning(word)
+        synonyms = getSynonyms(word)
         if definition == None or definition == []:
             definition, anchor = getDef(word)
+            synonyms = getSyns(word)
     if not definition:
         definition = ["No definition found"]
     definition = [d.strip() for d in definition]
-    pronunciation = getPronounciation(anchor)
-    synonyms = getSynonyms(word)
+    pronunciation = getPronounciation(word,anchor)
+    
     
     params.append(definition)
-    params.append(pronunciation)
     params.append(synonyms)
+    params.append(pronunciation)
     return params
 
 

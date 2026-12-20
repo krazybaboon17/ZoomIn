@@ -1,10 +1,14 @@
 import tkinter as tk
+#im a code hoarder i dont delete nun i js comment it
 from tkinter import ttk
 import customtkinter as ctk
 window = None
 xRayWindow = None
 wikiWindow = None
-
+titleFont = ("Charter", 14, "bold")
+bodyFont = ("Charter", 12)
+uiFont = ("Helvetica Neue", 10)
+monoFont = ("Menlo", 10)
 import sendToWindow
 import pyperclip
 from googletrans import Translator
@@ -31,8 +35,20 @@ with open("settings.txt", "r") as f:
         offon.set(lines[2].strip())
         online.set(lines[3].strip() == "True")
         defLang = lines[4].strip()
+c3 = "#1F1F1F" if offon.get() == "on" else "#E5E5E5"
 
 thing = [c1, c2, offon.get(), online.get(), defLang]
+
+def addTabs(win, active, info, summary, definition, synonyms, pronounciation, recentWords):
+    tabs = tk.Frame(win, bg=c1)
+    tabs.pack(fill="x", padx = 8, pady = (4, 6))
+
+    items = [("Def", "meaning"), ("Wiki", "wiki"), ("X-Ray", "xRay"), ("Recents", "recents"), ("Translate", "translation")]
+    for i, (label, target) in enumerate(items):
+        tabs.columnconfigure(i, weight=1, uniform = "tab")
+        btn = betterButton(tabs, label, command=lambda t=target: switch(win, t, info, summary, definition, synonyms, pronounciation, recentWords), active = (active == target))
+        btn.grid(row=0, column=i, sticky="ew", padx = 1)
+    tk.Frame(win, height=2, bg=c2).pack(fill="x", padx=8)
 def forceTopLayer(win):
     global c1, c2
     if not win.winfo_exists():
@@ -57,9 +73,19 @@ def forceTopLayer(win):
 def createTitleBar(win): #bad name but not tryna go and rename everywhere
     global c1, c2
     target = win
-    target.bind("<Button-1>", lambda e: setattr(win, "_drag", (e.x_root - win.winfo_x(), e.y_root - win.winfo_y())))
-    target.bind("<B1-Motion>", lambda e: win.geometry(f"+{e.x_root - win._drag[0]}+{e.y_root - win._drag[1]}"))
-
+    def onPress(event):
+        win._drag = (event.x_root - win.winfo_x(), event.y_root - win.winfo_y())
+    def onDrag(event):
+        x = event.x_root - win._drag[0]
+        y = event.y_root - win._drag[1]
+        maxX = win.winfo_screenwidth() - win.winfo_width()
+        maxY = win.winfo_screenheight() - win.winfo_height()
+        x = max(0, min(x, maxX))
+        y = max(0, min(y, maxY))
+        win.geometry(f"+{x}+{y}")
+    
+    target.bind("<Button-1>", onPress)
+    target.bind("<B1-Motion>", onDrag)
 def defaultWindow():
     global c1, c2
     defaultWindow = tk.Toplevel(window)
@@ -70,8 +96,27 @@ def defaultWindow():
     defaultWindow.overrideredirect(False)
     defaultWindow.overrideredirect(True)
     defaultWindow.geometry("+0+0")
-    label = tk.Label(defaultWindow, text = "ZoomIn Running", fg = c2, bg = c1, padx = 10, pady = 10)
+    label = tk.Label(defaultWindow, font = bodyFont,text = "ZoomIn Running", fg = c2, bg = c1, padx = 10, pady = 10)
     label.pack(pady = 5)
+    hover = [None]
+    def openLastWord(event = None):
+        if sendToWindow.recentWords:
+            lastWord = sendToWindow.recentWords[-1]
+            if defaultWindow.winfo_exists():
+                defaultWindow.destroy()
+            sendToWindow.sendToWindow(lastWord, online.get())
+    def onEnter(event = None):
+        if hover[0] is None:
+            hover[0] =defaultWindow.after(300, openLastWord)
+    def onLeave(event = None):
+        if hover[0] is not None:
+            defaultWindow.after_cancel(hover[0])
+            hover[0] = None
+    defaultWindow.bind("<Enter>", onEnter)
+    defaultWindow.bind("<Leave>", onLeave)
+    label.bind("<Enter>", onEnter)
+    label.bind("<Leave>", onLeave)
+    #only works for click ig idk why not tryna figure out. This works fine ig so letting it be.
 def popup(info = "info", summary = "summary", definition = "definition", synonyms = "synonyms", pronounciation = "pronounciation", recentWords = []):
     global c1, c2
     window.after(0, lambda: doPopup(info, summary, definition, synonyms, pronounciation, recentWords))
@@ -100,7 +145,7 @@ def settings(prevWindow = None, info = "info", summary = "summary", definition =
         settingsWindow.geometry("400x300+0+0")
     placeWindow(settingsWindow)
     settingsWindow.configure(bg = c1)
-    label = tk.Label(settingsWindow, text = "Settings", fg = c2, bg = c1, padx = 10, pady = 10)
+    label = tk.Label(settingsWindow, font = titleFont, text = "Settings", fg = c2, bg = c1, padx = 10, pady = 10)
     label.pack(pady = 5)
     underline = tk.Frame(
         settingsWindow, 
@@ -116,16 +161,18 @@ def settings(prevWindow = None, info = "info", summary = "summary", definition =
     backToWindow.place(x = 10, y = 6, anchor = "nw")
     def toggleDarkMode():
         
-        global c1, c2
+        global c1, c2, c3
         global thing
         if offon.get() == "on":
            c1 = "#1C1C1E"
            c2 = "#F5F5F7"
+           c3 = "#1F1F1F"
            thing[0] = c1
            thing[1] = c2
         else:
             c1 = "#F5F5F7"
             c2 = "#1C1C1E"
+            c3 = "#E5E5E5"
             thing[0] = c1
             thing[1] = c2
         thing[2] = offon.get()
@@ -151,7 +198,7 @@ def settings(prevWindow = None, info = "info", summary = "summary", definition =
         saveSettings()
     onlineButton = tk.Checkbutton(
         settingsWindow,
-        text = "Online Dictionary (default: offline)",
+        text = "Online Dictionary + Thesaurus(default: offline)",
         variable = online,
         onvalue = True,
         offvalue = False,
@@ -200,32 +247,46 @@ def translation(info, summary, definition, synonyms, pronounciation, recentWords
     placeWindow(translationWindow)
     translationWindow.configure(bg = c1)
 
-    title = tk.Label(translationWindow, text = "Translation", font = ("Lucida Grande", 16), fg = c2, bg = c1)
+    title = tk.Label(translationWindow, font= titleFont, text = "Translation", fg = c2, bg = c1)
     title.pack()
-    underline = tk.Frame(
+    """underline = tk.Frame(
         translationWindow, 
         height = 2, 
         width = 300, 
         bg = c2
-    ).pack()
+    ).pack()"""
     close = betterButton(
         translationWindow, 
         text = "Close", 
         command = lambda: switch(translationWindow, "defaultWindow", "useless", "useless", "useless", "useless", "useless", ["useless"])
     ).pack(side = "bottom", pady = 10)
 
-    switchToRecents = betterButton(
+    """switchToRecents = betterButton(
         translationWindow, 
         text = "<--", 
         command = lambda: switch(translationWindow, "recents", info, summary, definition, synonyms, pronounciation, recentWords)
-    ).pack(side = "left", anchor = "w", padx = 10)
+    ).pack(side = "left", anchor = "w", padx = 10)"""
+    addTabs(translationWindow, "translation", info, summary, definition, synonyms, pronounciation, recentWords)
     lang = tk.StringVar(value = defLang)
+    langRow = tk.Frame(translationWindow, bg = c1)
+    langRow.pack(pady = (10,4))
+    tk.Label(
+        langRow,
+        text = "Target Language: ",
+        font = uiFont,
+        fg = "#A3A3A3" if offon.get() == "on" else "#525252",
+        bg = c1
+    ).pack(side = "left", padx = (0,0))
     options = ["Spanish", "French", "German", "Italian", "Portuguese", "Korean", "Hindi"]
-    dropdown = ttk.Combobox(
-        translationWindow,
-        textvariable = lang,
+    dropdown = ctk.CTkOptionMenu(
+        langRow,
+        variable = lang,
         values = options,
-        state = "readonly"
+        fg_color = c3,
+        button_color = c3,
+        button_hover_color = c2,
+        text_color = c2,
+        dropdown_fg_color = c1
     )
     dropdown.pack(pady = 10)
     textFrame = tk.Frame(translationWindow, bg = c1)
@@ -239,7 +300,7 @@ def translation(info, summary, definition, synonyms, pronounciation, recentWords
 
     content = tk.Text(
         textFrame,
-        font=("Lucida Grande", 11),
+        font=bodyFont,
         fg=c2,
         bg=c1,
         wrap="word",
@@ -275,7 +336,7 @@ def translation(info, summary, definition, synonyms, pronounciation, recentWords
         content.delete("1.0", "end")
         content.insert("1.0", translated)
         content.config(state= "disabled")
-    dropdown.bind("<<ComboboxSelected>>", lambda event: updateTranslation())
+    #dropdown.bind("<<ComboboxSelected>>", lambda event: updateTranslation())
     updateTranslation()
     copyButton = betterButton(
         translationWindow,
@@ -305,20 +366,20 @@ def recents(info, summary, d, synonyms, pronounciation, recentWords):
     placeWindow(recentsWindow)
     recentsWindow.configure(bg = c1)
 
-    title = tk.Label(recentsWindow, text = "Recent Words", font = ("Lucida Grande", 16), fg = c2, bg = c1)
+    title = tk.Label(recentsWindow, font = titleFont, text = "Recent Words", fg = c2, bg = c1)
     title.pack()
-    underline = tk.Frame(
+    """underline = tk.Frame(
         recentsWindow, 
         height = 2, 
         width = 300, 
         bg = c2
-    ).pack()
+    ).pack()"""
     close = betterButton(
         recentsWindow, 
         text = "Close", 
         command = lambda: switch(recentsWindow, "defaultWindow", "useless", "useless", "useless", "useless", "useless", ["useless"])
     ).pack(side = "bottom", pady = 10)
-    switchToXRay = betterButton(
+    """switchToXRay = betterButton(
         recentsWindow, 
         text = "<--", 
         command = lambda: switch(recentsWindow, "xRay", info, summary, d, synonyms, pronounciation, recentWords)
@@ -327,7 +388,8 @@ def recents(info, summary, d, synonyms, pronounciation, recentWords):
         recentsWindow, 
         text = "-->", 
         command = lambda: switch(recentsWindow, "translation", info, summary, d, synonyms, pronounciation, recentWords)
-    ).pack(side = "right", anchor = "e", padx = 10)
+    ).pack(side = "right", anchor = "e", padx = 10)"""
+    addTabs(recentsWindow, "recents", info, summary, d, synonyms, pronounciation, recentWords)
     copyButton = betterButton(
         recentsWindow,
         text = "Copy",
@@ -341,7 +403,7 @@ def recents(info, summary, d, synonyms, pronounciation, recentWords):
     textFrame.pack(padx = 12, pady = 8, fill = "both", expand = True)
     content = tk.Text(
         textFrame,
-        font=("Lucida Grande", 11),
+        font=bodyFont,
         fg=c2,
         bg=c1,
         wrap="word",
@@ -350,7 +412,9 @@ def recents(info, summary, d, synonyms, pronounciation, recentWords):
         relief="flat",
         padx=6,
         pady=4,
-        insertbackground=c2
+        insertbackground=c2,
+        spacing1 = 3,
+        spacing3 = 4,
     )
     content.pack(
         padx = 15, 
@@ -366,10 +430,10 @@ def recents(info, summary, d, synonyms, pronounciation, recentWords):
     content.config(state = "normal")
     
     content.delete("1.0", "end")
-    content.tag_configure("center", justify = "center")
+    content.tag_configure("center", justify = "left")
     for i, word in enumerate(recentWords):
         tag = "word" + str(i)
-        content.tag_configure(tag, foreground = c2, font = ("Lucida Grande", 10, "bold"), underline = True)
+        content.tag_configure(tag, foreground = c2, font = bodyFont, underline = True)
         content.tag_bind(tag, "<Button-1>", lambda event, w = word: sendToWindow.sendToWindow(w, online.get()))
         content.tag_bind(tag, "<Enter>", lambda event, t = tag: content.config(cursor = "pointinghand"))
         content.tag_bind(tag, "<Leave>", lambda event: content.config(cursor = ""))
@@ -378,7 +442,7 @@ def recents(info, summary, d, synonyms, pronounciation, recentWords):
 
 
 
-        content.insert("end", word[0].upper() + word[1:], ("center", tag))
+        content.insert("end", "- " + word[0].upper() + word[1:], ("center", tag))
         content.insert("end", "\n", "center")
         
     #content.config(yscrollcommand = scrollbar.set)
@@ -386,6 +450,14 @@ def recents(info, summary, d, synonyms, pronounciation, recentWords):
     
     
 def xRay(info, summary, definition, synonyms, pronounciation, recentWords):
+    def insertFormatted(text):
+        content.config(state = "normal")
+        content.delete("1.0", "end")
+        for i, part in enumerate(text.split("*")):
+            if i % 2 == 1:
+                content.insert("end", part, "bold")
+            else:
+                content.insert("end", part)
     global c1, c2
     for child in window.winfo_children():
         child.destroy()
@@ -410,23 +482,24 @@ def xRay(info, summary, definition, synonyms, pronounciation, recentWords):
     title = tk.Label(
         xRayWindow, 
         text = "X-Ray", 
-        font = ("Lucida Grande", 16), 
+        font = titleFont, 
         fg = c2, 
         bg = c1
     )
     title.pack()
-    underline = tk.Frame(
+    """underline = tk.Frame(
         xRayWindow, 
         height = 2, 
         width = 300, 
         bg = c2
-    ).pack()
+    ).pack()"""
     #content = tk.Label(xRayWindow, text = "\n" + info, font = ("Lucida Grande", 10), fg = c2, bg = c1, wraplength = 350).pack()
     close = betterButton(
         xRayWindow, 
         text = "Close", 
         command = lambda: switch(xRayWindow, "defaultWindow", "useless", "useless", "useless", "useless", "useless", ["useless"])
     ).pack(side = "bottom", pady = 10)
+    """
     switchToWiki = betterButton(
         xRayWindow, 
         text = "<--", 
@@ -437,6 +510,8 @@ def xRay(info, summary, definition, synonyms, pronounciation, recentWords):
         text = "-->",
         command = lambda: switch(xRayWindow, "recents", info, summary, definition, synonyms, pronounciation, recentWords)
     ).pack(side = "right", anchor = "e", padx = 10)
+    """
+    addTabs(xRayWindow, "xRay", info, summary, definition, synonyms, pronounciation, recentWords)
     copyButton = betterButton(
         xRayWindow,
         text = "Copy",
@@ -451,7 +526,7 @@ def xRay(info, summary, definition, synonyms, pronounciation, recentWords):
     
     content = tk.Text(
         textFrame,
-        font=("Lucida Grande", 11),
+        font=bodyFont,
         fg=c2,
         bg=c1,
         wrap="word",
@@ -462,13 +537,14 @@ def xRay(info, summary, definition, synonyms, pronounciation, recentWords):
         pady=4,
         insertbackground=c2
     )
+    content.tag_configure("bold",font = ("Charter", 12, "bold"))
     content.pack(padx = 15, pady = 10, fill = "both", expand = True)
     #scrollbar.config(command = content.yview)
 
     content.config(state = "normal")
     content.delete("1.0", "end")
     initialText = info[0] if isinstance(info, list) else info
-    content.insert("1.0", initialText)
+    insertFormatted(initialText)
     content.config(state = "disabled")
 
     def updateContent():
@@ -478,12 +554,13 @@ def xRay(info, summary, definition, synonyms, pronounciation, recentWords):
         if text != "X-Ray Summary Loading":
             content.config(state = "normal")
             content.delete("1.0", "end")
-            content.insert("1.0", text)
+            insertFormatted(text)
             content.config(state = "disabled")
         else:
             window.after(200, updateContent)
     if initialText == "X-Ray Summary Loading":
         window.after(200, updateContent)
+    
 def wiki(info, summary, definition, synonyms, pronounciation, recentWords):
     global c1, c2
     for child in window.winfo_children():
@@ -506,17 +583,17 @@ def wiki(info, summary, definition, synonyms, pronounciation, recentWords):
     title = tk.Label(
         wikiWindow, 
         text = "Wikipedia", 
-        font = ("Lucida Grande", 16), 
+        font = titleFont, 
         fg = c2, 
         bg = c1
     ).pack()
-    underline = tk.Frame(wikiWindow, height = 2, width = 300, bg = c2).pack()
+    #underline = tk.Frame(wikiWindow, height = 2, width = 300, bg = c2).pack()
     close = betterButton(
         wikiWindow, 
         text = "Close", 
         command = lambda: switch(wikiWindow, "defaultWindow", "useless", "useless", "useless", "useless", "useless", ["useless"])
     ).pack(side = "bottom", pady = 10)
-    switchToXRay = betterButton(wikiWindow, 
+    """switchToXRay = betterButton(wikiWindow, 
         text = "-->", 
         command = lambda: switch(wikiWindow, "xRay", info, summary, definition, synonyms, pronounciation, recentWords), 
     ).pack(side = "right", anchor = "e", padx = 10)
@@ -526,7 +603,8 @@ def wiki(info, summary, definition, synonyms, pronounciation, recentWords):
         text = "<--", 
         command = lambda: switch(wikiWindow, "meaning", info, summary, definition, synonyms, pronounciation, recentWords), 
     ).pack(side = "left", anchor = "w", padx = 10)
-
+    """
+    addTabs(wikiWindow, "wiki", info, summary, definition, synonyms, pronounciation, recentWords)
     copyButton = betterButton(
         wikiWindow,
         text = "Copy",
@@ -534,10 +612,10 @@ def wiki(info, summary, definition, synonyms, pronounciation, recentWords):
     )
     copyButton.place(relx=1.0, x = -10, y = 6, anchor = "ne")
     txt = tk.Frame(wikiWindow, bg = c1)
-    txt.pack(side = "bottom", fill = "both", pady = 8, padx = 10, expand = True)
+    txt.pack(fill = "both", pady = 12, padx = 8, expand = True)
     content = tk.Text(
         txt,
-        font=("Lucida Grande", 11),
+        font=bodyFont,
         fg=c2,
         bg=c1,
         wrap="word",
@@ -552,10 +630,10 @@ def wiki(info, summary, definition, synonyms, pronounciation, recentWords):
     #scrollbar.pack(side = "right", fill = "y")
     content.pack(fill = "both", expand = True)
     #text = "\nWikipedia Summary:" + summary, font = ("Lucida Grande", 10)
-    content.insert("1.0", "\nWikipedia Summary:" + summary)
+    content.insert("1.0",summary.strip())
     
     #content.config(yscrollcommand = scrollbar.set)
-    
+
 def meaning(info, summary, definition, synonyms, pronounciation, recentWords):
     global c1, c2
     for child in window.winfo_children():
@@ -582,10 +660,31 @@ def meaning(info, summary, definition, synonyms, pronounciation, recentWords):
     definitionWindow.geometry("400x300+0+0")
     placeWindow(definitionWindow)
     definitionWindow.configure(bg = c1)
-    title = tk.Label(definitionWindow, text = "Definition", font = ("Lucida Grande", 16), fg = c2, bg = c1).pack()
-    underline = tk.Frame(definitionWindow, height = 2, width = 300, bg = c2).pack()
+    title = tk.Label(definitionWindow, text = "Definition", font = titleFont, fg = c2, bg = c1).pack()
+    #underline = tk.Frame(definitionWindow, height = 2, width = 300, bg = c2).pack()
     def showDef():
         i = ind[0]
+        if recentWords:
+            word = recentWords[-1].upper()
+        else:
+            word = ""
+        if offon.get() == "on":
+            mutedColor = "#A3A3A3"
+        else:
+            mutedColor = "#525252"
+        content.tag_configure("word", font = ("Charter", 12, "bold"), foreground = c2)
+        content.tag_configure("pron", font = monoFont, foreground = mutedColor)
+        content.tag_configure("label", font = ("Charter", 10, "bold"), foreground = mutedColor)
+
+        content.config(state = "normal")
+        content.delete("1.0", "end")
+        content.insert("end", word + "\n", "word")
+        content.insert("end", pronounciation + "\n\n", "pron")
+        content.insert("end", "DEFINITION:\n" + definition[ind[0]] + "\n\n")
+        content.insert("end", "SYNONYMS: \n" + str(synonyms) + "\n\n", "label")
+
+        content.config(state = "disabled")
+        """
         header = "Definition " + str(i + 1) + "/" + str(len(definition)) + ": " + definition[i]
         if len(definition) > 1:
             thing = "\n\nPress buttons to switch definitions"
@@ -596,6 +695,7 @@ def meaning(info, summary, definition, synonyms, pronounciation, recentWords):
         content.delete("1.0", "end")
         content.insert("1.0", text)
         content.config(state = "disabled")
+        """
     def verp(event = None): # opposite of prev lol
         nonlocal definition
         if ind[0] < len(definition) - 1:
@@ -614,11 +714,14 @@ def meaning(info, summary, definition, synonyms, pronounciation, recentWords):
     nav.pack(side = "bottom", fill = "x", pady = 8, padx = 10)
     prevDef = betterButton(nav, text= "< Def", command = prev).pack(side = "left", padx = 4)
     verpDef = betterButton(nav, text= "Def >", command = verp).pack(side = "right", padx = 4)
+    """
     switchToWiki = betterButton(
         definitionWindow, 
         text = "-->", 
         command = lambda: switch(definitionWindow, "wiki", info, summary, definition, synonyms, pronounciation, recentWords)
     ).pack(side = "right", anchor = "e", padx = 10)
+    """
+    addTabs(definitionWindow, "meaning", info, summary, definition, synonyms, pronounciation, recentWords)
     close = betterButton(
         nav, 
         text = "Close", 
@@ -647,7 +750,7 @@ def meaning(info, summary, definition, synonyms, pronounciation, recentWords):
     
     content = tk.Text(
         textFrame,
-        font=("Lucida Grande", 11),
+        font=bodyFont,
         fg=c2,
         bg=c1,
         wrap="word",
@@ -703,21 +806,22 @@ def placeWindow(window, size = "400x300"):
             window.geometry(f"{size}+{xPos}+{yPos}")
         else:
             window.geometry(size +"+0+0")
-def betterButton(parent, text, command):
+def betterButton(parent, text, command, active = False):
     isDark = offon.get() == "on"
     return ctk.CTkButton(
         parent,
         text=text,
         command=command,
-        corner_radius=8,
-        height = 26,
-        width=max(56, len(text) * 8 + 20),
-        fg_color="#2C2C2E" if isDark else "#E5E5EA",
-        hover_color="#3A3A3C" if isDark else "#D1D1D6",
-        text_color="#F5F5F7" if isDark else "#1D1D1F",
-        font=("Lucida Grande", 11),
+        corner_radius=5,
+        height = 22,
+        width=max(44, len(text) * 7 + 14),
+        fg_color= c2 if active else c3,
+        hover_color=c2 if active else ("#2D2D2D" if offon.get() == "on" else "#D4D4D4"),
+        text_color=c1 if active else c2,
+        font=("Helvetica Neue", 10, "bold" if active else "normal"),
     )
 def saveSettings():
+    
     with open("settings.txt", "w") as f:
         for item in thing:
             f.write(str(item) + "\n")

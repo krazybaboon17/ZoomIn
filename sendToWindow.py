@@ -9,8 +9,8 @@ with open("recents.txt", "r") as f:
 recentWords = [w.strip() for w in x.split(",") if w.strip()][-15:]
 
 def sendToWindow(word, online):
-
-    recentWords.append(word)
+    if not recentWords or recentWords[-1] != word:
+        recentWords.append(word)
     recentWords[:] = [w for w in recentWords if w][-15:]
     with open("recents.txt", "w") as f:
         f.write(",".join(recentWords))
@@ -43,5 +43,5 @@ def sendToWindow(word, online):
     if len(word) > 120:
         info = "<Content too long to display>"
         summary = "<Content too long to display>"
-    window.popup(xrayInfo, "\n\n" + summary, otherStuff[0], otherStuff[2], otherStuff[1], recentWords)
+    window.popup(xrayInfo, "\n\n" + summary, otherStuff[0], otherStuff[1], otherStuff[2], recentWords)
 

@@ -12,6 +12,8 @@ def onHotKey():
     pyperclip.copy("")
     key.release(keyboard.Key.shift)
     key.release(keyboard.Key.shift_r)
+    key.release(keyboard.Key.cmd)
+    key.release(keyboard.Key.cmd_r)
     time.sleep(0.05)
     
     with key.pressed(keyboard.Key.cmd):

@@ -93,9 +93,9 @@ def getXraySummary(word, context):
     x = strContext.lower().find(word.lower())
     strContext = strContext[max(0, x - 3000): x + 3000] if x != -1 else strContext
     if strContext.strip():
-        prompt = f"Summarize the following context with respect to the word '{word}':\n\n{strContext} in strictly 100 words or less. Do not give me any context or headers, just one block of text with the summary. Keep the focus on the word " + word + " since this is supposed to be a summary of how that word is used in context of this article"
+        prompt = f"Summarize the following context with respect to the word '{word}':\n\n{strContext} in strictly 100 words or less. Do not give me any context or headers, just one block of text with the summary. Keep the focus on the word " + word + " since this is supposed to be a summary of how that word is used in context of this article. If you want to bold a word, put the asterisk symbol immediately before and after that word. Use this asterisk to bold any time you mention the word you are describing."
     else:
-        prompt = "Act like a Kindle X-Ray feature for the word: " + word + " and give me a summary like Kindle X-Ray does. Keep in mind, I am not able to give you context like Kindle X-Ray does because the context was not retrievable in strictly 100 words or less. Do not give me any context or headers, just one block of text with the summary. Keep the focus on the word " + word + " since this is supposed to be a summary of how that word is used in context of this article"
+        prompt = "Act like a Kindle X-Ray feature for the word: " + word + " and give me a summary like Kindle X-Ray does. Keep in mind, I am not able to give you context like Kindle X-Ray does because the context was not retrievable in strictly 100 words or less. Do not give me any context or headers, just one block of text with the summary. Keep the focus on the word " + word + " since this is supposed to be a summary of how that word is used in context of this article. If you want to bold a word, put the asterisk symbol immediately before and after that word. Use this asterisk to bold any time you mention the word you are describing."
     try:
         result = requests.post(
         API_URL,
