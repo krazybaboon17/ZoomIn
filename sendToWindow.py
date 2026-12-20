@@ -8,8 +8,11 @@ appDir = Path.home() / ".zoomin"
 appDir.mkdir(parents=True, exist_ok=True)
 recentsPath = appDir / "recents.txt"
 global recentWords
-with open(recentsPath, "r") as f:
-    x = f.read()
+if recentsPath.exists():
+    with open(recentsPath, "r") as f:
+        x = f.read()
+else:
+    x = ""
 recentWords = [w.strip() for w in x.split(",") if w.strip()][-15:]
 
 def sendToWindow(word, online):
