@@ -21,14 +21,15 @@ def getDef(word):
     url = f"https://{host}{path}"
     response = requests.get(url, timeout = 10)
     if response.status_code != 200:
-        return None
+        return None, None
     data = response.json()
     definitions = []
     for entry in data:
         for meaning in entry.get("meanings", []):
             for definition in meaning.get("definitions", []):
                 definitions.append(definition.get("definition"))
-    return definitions
+    
+    return (definitions, None)
 def getMeaning(word):
     word = word.strip(".,!?;:\"'()[]“”‘’").upper()
     f = gzip.open(dictionaryPath, "rt")
@@ -251,14 +252,21 @@ def getSynonyms(word):
         word = word[:-3] + "y"
         return getSynonyms(word)
     return "No synonyms found"
-def formatParams(word):
+def formatParams(word, online):
     
     
     params = []
-    definition, anchor = getMeaning(word)
     wifi = "Active : TRUE" in subprocess.getoutput("ipconfig getsummary en0")
-    if (definition == None or definition == []) and wifi:
-        definition = getDef(word)
+    if online and wifi:
+        definition, anchor = getDef(word)
+        if definition == None or definition == []:
+            definition, anchor = getMeaning(word)
+    else:
+        definition, anchor = getMeaning(word)
+        if definition == None or definition == []:
+            definition, anchor = getDef(word)
+    if not definition:
+        definition = ["No definition found"]
     definition = [d.strip() for d in definition]
     pronunciation = getPronounciation(anchor)
     synonyms = getSynonyms(word)

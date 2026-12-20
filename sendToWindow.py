@@ -22,7 +22,7 @@ else:
             break
 f.close()
 
-def sendToWindow(word):
+def sendToWindow(word, online):
     recentWords.append(word)
     f = open("recents.txt", "w")
     for i in range(len(recentWords)):
@@ -37,7 +37,7 @@ def sendToWindow(word):
     print(recentWords)
     source = xray.getPdfOrUrl()
     summary = wiki.getWikipediaSummary(word)
-    otherStuff = defi.formatParams(word)
+    otherStuff = defi.formatParams(word, online)
     otherStuff.append(summary)
     xrayInfo = ["X-Ray Summary Loading"]
     def fetch():

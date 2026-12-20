@@ -24,7 +24,7 @@ def onHotKey():
         return
     word = word.strip(".,!?;:\"'()[]“”‘’").lower()
     print(word)
-    threading.Thread(target = sendToWindow.sendToWindow, args = (word,), daemon = True).start()
+    threading.Thread(target = sendToWindow.sendToWindow, args = (word,window.online.get()), daemon = True).start()
     
 hotkey = keyboard.GlobalHotKeys({
     '<ctrl>+<shift>+k': onHotKey,

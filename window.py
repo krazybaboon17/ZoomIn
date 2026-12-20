@@ -244,10 +244,10 @@ def translation(info, summary, definition, synonyms, pronounciation, recentWords
             translated = translator.translate(word, dest=destin).text
         except Exception as e:
             translated = f"Translation failed: {e}"
-        
+        print(translated)
         content.config(state= "normal")
         content.delete("1.0", "end")
-        content.insert("1.0", translated.text)
+        content.insert("1.0", translated)
         content.config(state= "disabled")
     dropdown.bind("<<ComboboxSelected>>", lambda event: updateTranslation())
     updateTranslation()
@@ -344,7 +344,7 @@ def recents(info, summary, d, synonyms, pronounciation, recentWords):
     for i, word in enumerate(recentWords):
         tag = "word" + str(i)
         content.tag_configure(tag, foreground = c2, font = ("Lucida Grande", 10, "bold"), underline = True)
-        content.tag_bind(tag, "<Button-1>", lambda event, w = word: sendToWindow.sendToWindow(w))
+        content.tag_bind(tag, "<Button-1>", lambda event, w = word: sendToWindow.sendToWindow(w, online.get()))
         content.tag_bind(tag, "<Enter>", lambda event, t = tag: content.config(cursor = "pointinghand"))
         content.tag_bind(tag, "<Leave>", lambda event: content.config(cursor = ""))
 
