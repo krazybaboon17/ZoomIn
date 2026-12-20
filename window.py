@@ -180,50 +180,64 @@ def settings(prevWindow = None, info = "info", summary = "summary", definition =
         thing[4] = defLang
         saveSettings()
             
-    darkModeSwitch = tk.Checkbutton(
+    ctk.CTkSwitch(
         settingsWindow,
         text = "Enable Dark Mode",
         variable = offon,
+        font = bodyFont,
         onvalue = "on",
         offvalue = "off",
-        fg = c2,
-        bg = c1,
-        selectcolor = c1,
+        fg_color = c3,
+        bg_color = c1,
+        progress_color = c2,
+        text_color = c2,
         command = toggleDarkMode,
-    )
-    darkModeSwitch.place(x = 10, y = 50, anchor = "nw")
+    ).pack(anchor = "w", padx = 16, pady = (16, 8))
+
 
     def toggleOnline():
         thing[3] = online.get()
         saveSettings()
-    onlineButton = tk.Checkbutton(
+    ctk.CTkSwitch(
         settingsWindow,
-        text = "Online Dictionary + Thesaurus(default: offline)",
+        text = "Online Dictionary + Thesaurus",
+        font = bodyFont,
         variable = online,
         onvalue = True,
         offvalue = False,
-        fg = c2,
-        bg = c1,
-        selectcolor = c1,
+        fg_color = c3,
+        bg_color = c1,
+        progress_color = c2,
+        text_color = c2,
         command = toggleOnline,
-    )
-    
-    onlineButton.place(x = 10, y = 70, anchor = "nw")
-    second = ttk.Combobox(
-        settingsWindow,
-        textvariable = tk.StringVar(value = "English"),
-        values = ["Spanish", "French", "German", "Italian", "Portuguese", "Korean", "Hindi"],
-        state = "readonly",
-    )
+    ).pack(anchor = "w", padx = 16, pady = (0, 12))
+
+
+    langRow = tk.Frame(settingsWindow, bg = c1)
+    langRow.pack(anchor = "w", padx = 16, pady = (0, 8))
+
+    tk.Label(langRow, text = "Default Language:", font = bodyFont, fg = c2, bg = c1).pack(side = "left", padx = (0, 8))
     options = ["Spanish", "French", "German", "Italian", "Portuguese", "Korean", "Hindi"]
-    second.current(options.index(defLang))
-    second.place(x = 10, y = 90, anchor = "nw")
+    langVar = tk.StringVar(value = defLang)
+
     def updateLang():
         global defLang
-        defLang = second.get()
+        defLang = langVar.get()
         thing[4] = defLang
         saveSettings()
-    second.bind("<<ComboboxSelected>>", lambda event: updateLang())
+
+    ctk.CTkOptionMenu(
+        langRow,
+        variable = langVar,
+        values = options,
+        command = lambda _: updateLang(),
+        fg_color = c3,
+        button_color = c3,  
+        button_hover_color = c2,
+        text_color = c2,
+        dropdown_fg_color = c1,
+        dropdown_text_color = c2,
+    ).pack(side = "left")
 def translation(info, summary, definition, synonyms, pronounciation, recentWords):
     global c1, c2
     global defLang
@@ -286,7 +300,8 @@ def translation(info, summary, definition, synonyms, pronounciation, recentWords
         button_color = c3,
         button_hover_color = c2,
         text_color = c2,
-        dropdown_fg_color = c1
+        dropdown_fg_color = c1,
+        command = lambda _: updateTranslation()
     )
     dropdown.pack(pady = 10)
     textFrame = tk.Frame(translationWindow, bg = c1)

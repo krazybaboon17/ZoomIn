@@ -2,4 +2,4 @@
 #1C1C1E
 off
 True
-Hindi
+German
