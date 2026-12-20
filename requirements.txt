@@ -1,0 +1,10 @@
+customtkinter
+eng-to-ipa
+googletrans==4.0.0-rc1
+pynput
+pypdf
+pyperclip
+python-datamuse
+requests
+trafilatura
+wikipedia
