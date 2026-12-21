@@ -1,1 +1,1 @@
-gradient,descent,propogation,training,neural,network,transformer,perceptron,sound,definition,demo,bundle
+
