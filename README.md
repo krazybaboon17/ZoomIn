@@ -76,7 +76,7 @@ If you unfortunately have to do this option:
 
 - Then download dependencies as so:
 
-  - pip install requirements.txt
+  - pip install -r requirements.txt
  
 - Finally, run keys.py to see ZoomIn work!
 
