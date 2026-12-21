@@ -27,7 +27,7 @@ sendToWindow.py --> Nothing special, manages recent words and sends all the gath
 
 - Offline and Online dictionary: Use ZoomIn wherever you go, even if you are on a flight with no internet since ZoomIn has an offline dictionary mode
 
-- Wikipedia Summary: Gets a quick TL;DR of a whole long wikipedia page and spits it out for you as an easily digestable little chunk of text
+- Wikipedia Summary: Gets a quick TL;DR of a whole long wikipedia page and spits it out for you as an easily digestible little chunk of text
 
 
 - Translation: Translates to 7 different languages which can be useful when you are reading something in a language you are not very confident with
@@ -71,8 +71,10 @@ If you unfortunately have to do this option:
 
 - Install required dependencies in requirements.txt through starting a venv
 
-  - python3 -m venv venv
-  - source venv/bin/activate
+'''bash 
+python3 -m venv venv
+source venv/bin/activate
+'''
 
 - Then download dependencies as so:
 
