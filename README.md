@@ -43,6 +43,10 @@ sendToWindow.py --> Nothing special, manages recent words and sends all the gath
 
 ## Setup
 
+## Note:
+
+If ZoomIn crashes initially (Option 1 and 2) , please just run it once more, it will work.
+
 ### Option 1 (Coolest):
 
 - Navigate to https://zoomin-two.vercel.app/ and follow the instructions on the page for download and setup after download. If you have any troubles, ask the chatbot for setup help.
