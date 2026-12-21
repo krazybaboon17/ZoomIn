@@ -23,7 +23,7 @@ def getRelevantPages(word, file):
         if word.lower() in (page.extract_text() or "").lower():
             x.append(page.extract_text())
     if not x:
-        x = [p.extract_text() for p in reader.pages[:2]]
+        x = [p.extract_text() or "" for p in reader.pages[:2]]
     return x
 def getUrl():
     script = """
@@ -42,14 +42,13 @@ def getUrl():
     url = result.stdout.strip()
     if result.stderr:
         print("Error getting URL:", result.stderr)
-    
-    if "pdf" in url.lower():
-        print("entered")
-        import io
-        return io.BytesIO(requests.get(url).content)
     if url.startswith("file://"):
         url = urllib.parse.unquote(url[len("file://"):])
         return url
+    if "pdf" in url.lower() and url.startswith("http"):
+        print("entered")
+        import io
+        return io.BytesIO(requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15).content)
     if url.startswith("http"):
         print(url)
         fetched = trafilatura.fetch_url(url)
@@ -74,7 +73,11 @@ def getPdfOrUrl():
     if frontApp is "Preview" then
         tell application "Preview"
             if (count of documents) > 0 then
-                return POSIX path of (file of front document as alias)
+                try
+                    return path of front document
+                on error
+                    return POSIX path of (file of front document as alias)
+                end try
             else
                 return ""
             end if
