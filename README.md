@@ -78,6 +78,6 @@ If you unfortunately have to do this option:
 
   - pip install -r requirements.txt
  
-- Finally, run keys.py to see ZoomIn work!
+- Finally, run keys.py (python3 keys.py) to see ZoomIn work!
 
 
