@@ -2,8 +2,7 @@ from pynput import keyboard
 from pynput.keyboard import Controller
 import pyperclip
 import time
-import sendToWindow
-import window
+
 import threading
 import multiprocessing
 key = Controller()
@@ -27,6 +26,8 @@ def onHotKey():
         return
     word = word.strip(".,!?;:\"'()[]“”‘’").lower()
     print(word)
+    import sendToWindow
+    import window
     threading.Thread(target = sendToWindow.sendToWindow, args = (word,window.online.get()), daemon = True).start()
 if __name__ == "__main__":
     multiprocessing.freeze_support()
@@ -35,5 +36,7 @@ if __name__ == "__main__":
         '<cmd>+<shift>+k': onHotKey,
     })
     hotkey.start()
+    time.sleep(0.5)
+    import window
     window.defaultWindow()
     window.window.mainloop() 
