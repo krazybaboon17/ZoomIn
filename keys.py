@@ -34,7 +34,6 @@ if __name__ == "__main__":
         '<ctrl>+<shift>+k': onHotKey,
         '<cmd>+<shift>+k': onHotKey,
     })
-#hotkey.start()
+    hotkey.start()
     window.defaultWindow()
-    window.window.after(400, hotkey.start)
     window.window.mainloop() 
