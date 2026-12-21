@@ -49,7 +49,7 @@ sendToWindow.py --> Nothing special, manages recent words and sends all the gath
 
 - Drag ZoomIn into Applications folder when prompted
 
-- Run ZoomIn by double clicking it in the Applications folder of your Mac
+- Run ZoomIn by double clicking it in the Applications folder of your Mac like shown in the attached video
 
 - Grant permissions in System Settings / Privacy and Security / Accessibility and System Settings / Privacy and Security / Input Monitoring
 
@@ -58,7 +58,13 @@ sendToWindow.py --> Nothing special, manages recent words and sends all the gath
 ### Option 2 (Less Cool but more Reliable):
 
 - Download the latest package from releases on GitHub
-  
+
+- Run the .dmg
+
+- Run ZoomIn by double clicking it in the Applications folder of your Mac like so:
+
+https://github.com/user-attachments/assets/d5ba5784-1a0d-4163-a31f-307fd807de8e
+
 - Grant permissions in System Settings / Privacy and Security / Accessibility and System Settings / Privacy and Security / Input Monitoring
 
 - Allow prompts when prompted by ZoomIn
