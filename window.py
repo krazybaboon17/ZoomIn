@@ -99,7 +99,10 @@ def defaultWindow():
     defaultWindow.config(bg = c1)
     defaultWindow.overrideredirect(False)
     defaultWindow.overrideredirect(True)
-    defaultWindow.geometry("+0+0")
+    defaultWindow.update_idletasks()
+    w = defaultWindow.winfo_reqwidth()
+    x = defaultWindow.winfo_screenwidth() - w
+    defaultWindow.geometry(f"+{x}+0")
     label = tk.Label(defaultWindow, font = bodyFont,text = "ZoomIn Running", fg = c2, bg = c1, padx = 10, pady = 10)
     label.pack(pady = 5)
     hover = [None]
