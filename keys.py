@@ -5,6 +5,7 @@ import time
 import sendToWindow
 import window
 import threading
+import multiprocessing
 key = Controller()
 def onHotKey():
     initialWord = pyperclip.paste()
@@ -27,11 +28,13 @@ def onHotKey():
     word = word.strip(".,!?;:\"'()[]“”‘’").lower()
     print(word)
     threading.Thread(target = sendToWindow.sendToWindow, args = (word,window.online.get()), daemon = True).start()
-    
-hotkey = keyboard.GlobalHotKeys({
-    '<ctrl>+<shift>+k': onHotKey,
-    '<cmd>+<shift>+k': onHotKey,
-})
-hotkey.start()
-window.defaultWindow()
-window.window.mainloop() 
+if __name__ == "__main__":
+    multiprocessing.freeze_support()
+    hotkey = keyboard.GlobalHotKeys({
+        '<ctrl>+<shift>+k': onHotKey,
+        '<cmd>+<shift>+k': onHotKey,
+    })
+#hotkey.start()
+    window.defaultWindow()
+    window.windowafter(400, hotkey.start)
+    window.window.mainloop() 
