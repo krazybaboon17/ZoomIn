@@ -31,6 +31,11 @@ def onHotKey():
     threading.Thread(target = sendToWindow.sendToWindow, args = (word,window.online.get()), daemon = True).start()
 if __name__ == "__main__":
     multiprocessing.freeze_support()
+    try:
+        from ApplicationServices import AXIsProcessTrustedWithOptions, kAXTrustedCheckOptionPrompt
+        AXIsProcessTrustedWithOptions({kAXTrustedCheckOptionPrompt: True})
+    except Exception:
+        pass
     hotkey = keyboard.GlobalHotKeys({
         '<ctrl>+<shift>+k': onHotKey,
         '<cmd>+<shift>+k': onHotKey,
