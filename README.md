@@ -71,15 +71,26 @@ If you unfortunately have to do this option:
 
 - Install required dependencies in requirements.txt through starting a venv
 
-'''bash 
+```bash 
 python3 -m venv venv
 source venv/bin/activate
-'''
+```
 
 - Then download dependencies as so:
 
-  - pip install -r requirements.txt
+```bash
+pip install -r requirements.txt
+```
  
 - Finally, run keys.py (python3 keys.py) to see ZoomIn work!
+
+- Full Command:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+python3 keys.py
+```
 
 
