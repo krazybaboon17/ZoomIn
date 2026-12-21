@@ -38,6 +38,8 @@ sendToWindow.py --> Nothing special, manages recent words and sends all the gath
 
 - Open Recent Word: Tap on the "ZoomIn Running" pill to view the ZoomIn for the most recent word
 
+- Backend hosted on vercel at: 
+
 
 ## Setup
 
