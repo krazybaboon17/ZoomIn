@@ -36,5 +36,5 @@ if __name__ == "__main__":
     })
 #hotkey.start()
     window.defaultWindow()
-    window.windowafter(400, hotkey.start)
+    window.window.after(400, hotkey.start)
     window.window.mainloop() 
