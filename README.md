@@ -63,7 +63,7 @@ sendToWindow.py --> Nothing special, manages recent words and sends all the gath
 
 - Run ZoomIn by double clicking it in the Applications folder of your Mac like so:
 
-https://github.com/user-attachments/assets/d5ba5784-1a0d-4163-a31f-307fd807de8e
+https://github.com/user-attachments/assets/941acda7-0b0d-41b8-b791-b1924139f126
 
 - Grant permissions in System Settings / Privacy and Security / Accessibility and System Settings / Privacy and Security / Input Monitoring
 
