@@ -104,5 +104,16 @@ source venv/bin/activate
 pip install -r requirements.txt
 python3 keys.py
 ```
+## Contributions
 
+I welcome contributions!
+
+### Steps:
+
+- Fork the repo
+- Create a new branch for your changes
+- Make your changes (like Windows support) and test locally by running keys.py
+- Commit and push your branch
+- Open a PR and write what you changed
+- 
 
