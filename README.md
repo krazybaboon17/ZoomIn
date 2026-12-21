@@ -5,7 +5,9 @@ High Level Overview: ZoomIn is a tkinter window that stays active anywhere on yo
 
 This project will only work on macOS computers with Apple Silicon chips
 
-## Demo Video
+## Demo Video:
+
+https://youtu.be/kptlQApT-6g
 
 ## File Structure
 
@@ -104,6 +106,10 @@ source venv/bin/activate
 pip install -r requirements.txt
 python3 keys.py
 ```
+### Setup Help Video: 
+
+https://youtu.be/4Mn9s3JaASc
+
 ## Contributions
 
 I welcome contributions!
@@ -115,5 +121,6 @@ I welcome contributions!
 - Make your changes (like Windows support) and test locally by running keys.py
 - Commit and push your branch
 - Open a PR and write what you changed
-- 
+
+
 
