@@ -29,6 +29,7 @@ sendToWindow.py --> Nothing special, manages recent words and sends all the gath
 
 - Offline and Online dictionary: Use ZoomIn wherever you go, even if you are on a flight with no internet since ZoomIn has an offline dictionary mode
 
+
 - Wikipedia Summary: Gets a quick TL;DR of a whole long wikipedia page and spits it out for you as an easily digestible little chunk of text
 
 
@@ -40,7 +41,8 @@ sendToWindow.py --> Nothing special, manages recent words and sends all the gath
 
 - Open Recent Word: Tap on the "ZoomIn Running" pill to view the ZoomIn for the most recent word
 
-- Backend hosted on vercel at: 
+
+- Backend hosted on vercel at: https://xrayapi-two.vercel.app
 
 
 ## Setup
