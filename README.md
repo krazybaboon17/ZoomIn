@@ -73,6 +73,8 @@ https://github.com/user-attachments/assets/941acda7-0b0d-41b8-b791-b1924139f126
 
 - ZoomIn will prompt you to turn on System Settings/Privacy and Security/Input Monitoring but not System Settings/Privacy and Security/Accessibility so this must be turned on manually. If it does not prompt you to turn on Input Monitoring, turn that on as well. You have to turn on System & App Protection Override manually as well.
 
+- For System & App Protection Override, press Override then press OK for everything.
+
 
 
 ### Option 2 (Fallback):
@@ -105,6 +107,8 @@ pip install -r requirements.txt
 python3 keys.py
 ```
 Turn on all the permissions as detailed in the previous step but for the IDE or Terminal and Python
+
+- For System & App Protection Override, press Override then press OK for everything.
 ### Setup Help Video: 
 
 https://youtu.be/hUENuoA4mTE
