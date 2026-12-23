@@ -51,21 +51,7 @@ sendToWindow.py --> Nothing special, manages recent words and sends all the gath
 
 If ZoomIn crashes initially (Option 1 and 2) , please just run it once more, it will work.
 
-### Option 1 (Coolest):
-
-- Navigate to https://zoomin-two.vercel.app/ and follow the instructions on the page for download and setup after download. If you have any troubles, ask the chatbot for setup help.
-
-- Run the .dmg
-
-- Drag ZoomIn into Applications folder when prompted
-
-- Run ZoomIn by double clicking it in the Applications folder of your Mac like shown in the attached video
-
-- Grant permissions in System Settings / Privacy and Security / Accessibility and System Settings / Privacy and Security / Input Monitoring
-
-- Allow prompts when prompted by ZoomIn
-
-### Option 2 (Less Cool but more Reliable):
+### Option 1 (Package:
 
 - Download the latest package from releases on GitHub
 
@@ -79,7 +65,7 @@ https://github.com/user-attachments/assets/941acda7-0b0d-41b8-b791-b1924139f126
 
 - Allow prompts when prompted by ZoomIn
 
-### Option 3 (Fallback):
+### Option 2 (Fallback):
 
 If you unfortunately have to do this option: 
 
@@ -127,6 +113,6 @@ I welcome contributions!
 
 AI Disclosure:
 
-Firstly, I used Gemini in chat to discuss if this project was feasible or not before I started. I used Gemini chat to find me links to documentation or good youtube video resources to learn things I did not know. Finally, near the end, I used Antigravity to make the whole landing page since it is not really part of my core project and I did not want to spend time on that, and give me the command in the terminal for PyInstaller. The code is all made by me.
+Firstly, I used Gemini in chat to discuss if this project was feasible or not before I started. I used Gemini chat to find me links to documentation or good youtube video resources to learn things I did not know. Finally, near the end, I used Antigravity to make the whole landing page since it is not really part of my core project and I did not want to spend time on that, and give me the command in the terminal for PyInstaller. The code is all made by me. I used to have a landing page but I later removed it and instructed the reviewer to just download the package from GitHub since I was afraid the AI nature of my landing page could possibly degrade my actual project.
 
 
