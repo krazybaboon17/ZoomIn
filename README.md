@@ -57,11 +57,17 @@ If ZoomIn crashes initially (Option 1 and 2) , please just run it once more, it 
 
 - Run the .dmg
 
+- Run this command to allow ZoomIn to open
+
+```bash
+xattr -cr /Applications/ZoomIn.app
+```
+
 - Run ZoomIn by double clicking it in the Applications folder of your Mac like so:
 
 https://github.com/user-attachments/assets/941acda7-0b0d-41b8-b791-b1924139f126
 
-- Grant permissions in System Settings / Privacy and Security / Accessibility and System Settings / Privacy and Security / Input Monitoring
+- Grant permissions for ZoomIn in System Settings / Privacy and Security / Accessibility and System Settings / Privacy and Security / Input Monitoring
 
 - Allow prompts when prompted by ZoomIn
 
