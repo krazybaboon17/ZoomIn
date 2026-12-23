@@ -51,7 +51,7 @@ sendToWindow.py --> Nothing special, manages recent words and sends all the gath
 
 If ZoomIn crashes initially (Option 1 and 2) , please just run it once more, it will work.
 
-### Option 1 (Package:
+### Option 1 (Package):
 
 - Download the latest package from releases on GitHub
 
