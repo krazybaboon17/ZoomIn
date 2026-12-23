@@ -71,6 +71,8 @@ https://github.com/user-attachments/assets/941acda7-0b0d-41b8-b791-b1924139f126
 
 - Allow prompts when prompted by ZoomIn
 
+- ZoomIn will prompt you to turn on System Settings/Privacy and Security/Input Monitoring but not System Settings/Privacy and Security/Accessibility so this must be turned on manually.
+
 ### Option 2 (Fallback):
 
 If you unfortunately have to do this option: 
@@ -119,6 +121,6 @@ I welcome contributions!
 
 AI Disclosure:
 
-Firstly, I used Gemini in chat to discuss if this project was feasible or not before I started. I used Gemini chat to find me links to documentation or good youtube video resources to learn things I did not know. Finally, near the end, I used Antigravity to make the whole landing page since it is not really part of my core project and I did not want to spend time on that, and give me the command in the terminal for PyInstaller. The code is all made by me. I used to have a landing page but I later removed it and instructed the reviewer to just download the package from GitHub since I was afraid the AI nature of my landing page could possibly degrade my actual project.
+Firstly, I used Gemini in chat to discuss if this project was feasible or not before I started. I used Gemini chat to find me links to documentation or good youtube video resources to learn things I did not know. Finally, near the end, I used Antigravity to make the whole landing page since it is not really part of my core project and I did not want to spend time on that, and give me the command in the terminal for PyInstaller. The code is all made by me. I used to have a landing page but I later removed it and instructed the reviewer to just download the package from GitHub since I was afraid the AI nature of my landing page could possibly degrade my actual project. Also, I described how I wanted a font to look like by describing the thickness, curvature or rigidity of the strokes, and how formal and professional I want it to be and AI gave me the name of the font I can put into google fonts.
 
 
