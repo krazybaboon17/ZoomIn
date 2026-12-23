@@ -104,6 +104,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 python3 keys.py
 ```
+Turn on all the permissions as detailed in the previous step but for the IDE or Terminal and Python
 ### Setup Help Video: 
 
 https://youtu.be/hUENuoA4mTE
