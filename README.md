@@ -104,7 +104,7 @@ python3 keys.py
 ```
 ### Setup Help Video: 
 
-https://youtu.be/4Mn9s3JaASc
+https://youtu.be/hUENuoA4mTE
 
 ## Contributions
 
