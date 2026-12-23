@@ -125,4 +125,8 @@ I welcome contributions!
 - Open a PR and write what you changed
 
 
+AI Disclosure:
+
+Firstly, I used Gemini in chat to discuss if this project was feasible or not before I started. I used Gemini chat to find me links to documentation or good youtube video resources to learn things I did not know. Finally, near the end, I used Antigravity to make the whole landing page since it is not really part of my core project and I did not want to spend time on that, and give me the command in the terminal for PyInstaller. The code is all made by me.
+
 
