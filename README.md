@@ -67,11 +67,13 @@ xattr -cr /Applications/ZoomIn.app
 
 https://github.com/user-attachments/assets/941acda7-0b0d-41b8-b791-b1924139f126
 
-- Grant permissions for ZoomIn in System Settings / Privacy and Security / Accessibility and System Settings / Privacy and Security / Input Monitoring
+- Grant permissions for ZoomIn in System Settings / Privacy and Security / Accessibility and System Settings / Privacy and Security / Input Monitoring and System Settings / Privacy and Security / System & App Protection Override
 
 - Allow prompts when prompted by ZoomIn
 
-- ZoomIn will prompt you to turn on System Settings/Privacy and Security/Input Monitoring but not System Settings/Privacy and Security/Accessibility so this must be turned on manually.
+- ZoomIn will prompt you to turn on System Settings/Privacy and Security/Input Monitoring but not System Settings/Privacy and Security/Accessibility so this must be turned on manually. If it does not prompt you to turn on Input Monitoring, turn that on as well. You have to turn on System & App Protection Override manually as well.
+
+
 
 ### Option 2 (Fallback):
 
