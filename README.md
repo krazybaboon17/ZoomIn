@@ -73,7 +73,7 @@ https://github.com/user-attachments/assets/941acda7-0b0d-41b8-b791-b1924139f126
 
 - ZoomIn will prompt you to turn on System Settings/Privacy and Security/Input Monitoring but not System Settings/Privacy and Security/Accessibility so this must be turned on manually. If it does not prompt you to turn on Input Monitoring, turn that on as well. You have to turn on System & App Protection Override manually as well.
 
-- For System & App Protection Override, press Override then press OK for everything.
+- For System & App Protection Override, press Override then press OK for everything. If you do not see System & App Protection Override but are able to turn on Accessibility do not fret! Different macOS versions differ here.
 
 
 
